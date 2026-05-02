@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📖 Leitura Guiada Interativa — Português Caps. 5 & 6</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #fafafa;
+  --card: #ffffff;
+  --borda: #e0e0e0;
+  --texto: #263238;
+  --texto2: #546e7a;
+  --texto3: #90a4ae;
+  --verde: #2e7d32;
+  --verde-bg: #e8f5e9;
+  --vermelho: #c62828;
+  --vermelho-bg: #ffebee;
+  --amarelo: #f9a825;
+  --amarelo-bg: #fffde7;
+  --azul: #1565c0;
+  --azul-bg: #e3f2fd;
+  --rosa: #ad1457;
+  --rosa-bg: #fce4ec;
+  --lilac: #7b1fa2;
+  --lilac-bg: #f3e5f5;
+  --cinza: #78909c;
+  --cinza-bg: #eceff1;
+  --sombra: 0 2px 12px rgba(0,0,0,0.08);
+  --raio: 14px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); font-family: 'Quicksand', sans-serif; color: var(--texto); min-height: 100vh; }
+
+/* ── HEADER ── */
+.header {
+  background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%);
+  color: #fff;
+  padding: 22px 20px;
+  text-align: center;
+  position: relative;
+}
+.header::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(90deg, #66bb6a, #43a047, #66bb6a);
+}
+.header h1 {
+  font-family: 'Nunito', sans-serif;
+  font-size: clamp(18px, 4.5vw, 28px);
+  font-weight: 900;
+  margin-bottom: 4px;
+}
+.header p { font-size: 13px; opacity: 0.8; }
+
+/* ── SALVAMENTO ── */
+.save-panel {
+  background: var(--card);
+  border-bottom: 1px solid var(--borda);
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--texto3);
+}
+.save-panel .save-info { display: flex; align-items: center; gap: 6px; }
+.save-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+.save-btn {
+  background: var(--cinza-bg);
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: 'Quicksand', sans-serif;
+  color: var(--texto2);
+  transition: all 0.2s;
+}
+.save-btn:hover { background: var(--verde-bg); color: var(--verde); }
+.save-btn.danger:hover { background: var(--vermelho-bg); color: var(--vermelho); }
+
+/* ── PROGRESS ── */
+.progress-container {
+  background: var(--card);
+  border-bottom: 1px solid var(--borda);
+  padding: 12px 16px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--sombra);
+}
+.progress-info {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 6px; font-size: 13px; font-weight: 700; color: var(--texto2);
+}
+.progress-bar { height: 8px; background: var(--cinza-bg); border-radius: 4px; overflow: hidden; }
+.progress-fill {
+  height: 100%; border-radius: 4px; transition: width 0.5s ease;
+  background: linear-gradient(90deg, #66bb6a, #2e7d32);
+  width: 0%;
+}
+.progress-blocos {
+  display: flex; gap: 3px; margin-top: 8px; justify-content: center; flex-wrap: wrap;
+}
+.progress-dot {
+  width: 26px; height: 26px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 700;
+  border: 2px solid var(--borda);
+  background: var(--card);
+  color: var(--texto3);
+  transition: all 0.3s;
+  cursor: pointer;
+}
+.progress-dot.atual { border-color: var(--azul); background: var(--azul-bg); color: var(--azul); }
+.progress-dot.completo { border-color: var(--verde); background: var(--verde); color: white; }
+.progress-dot.bloqueado { opacity: 0.35; cursor: not-allowed; }
+.progress-dot.reforco { border-color: var(--rosa); }
+.progress-dot.reforco.atual { background: var(--rosa-bg); color: var(--rosa); border-color: var(--rosa); }
+
+/* ── CONTENT ── */
+.content { max-width: 720px; margin: 0 auto; padding: 16px 12px 40px; }
+
+/* ── BLOCO ── */
+.bloco {
+  display: none;
+  background: var(--card);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  overflow: hidden;
+  margin-bottom: 16px;
+  box-shadow: var(--sombra);
+}
+.bloco.visivel { display: block; animation: surgir 0.4s ease; }
+@keyframes surgir { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+
+.bloco-header {
+  background: linear-gradient(135deg, #2e7d32, #1b5e20);
+  color: #fff;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.bloco-header.reforco {
+  background: linear-gradient(135deg, #ad1457, #880e4f);
+}
+.bloco-num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 30px; height: 30px; border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  font-family: 'Nunito', sans-serif;
+  font-weight: 900; font-size: 14px;
+}
+.bloco-titulo {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800; font-size: 15px;
+  line-height: 1.3;
+}
+.bloco-tag {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.25);
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+/* Texto */
+.bloco-texto {
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--borda);
+}
+.bloco-texto-label {
+  font-weight: 700; font-size: 13px; color: var(--verde);
+  margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px;
+}
+.bloco-texto-label.reforco { color: var(--rosa); }
+.bloco-texto p {
+  font-size: 15px; line-height: 1.8; margin-bottom: 12px; color: var(--texto);
+}
+.bloco-texto p:last-child { margin-bottom: 0; }
+.bloco-texto strong { color: var(--texto); background: #fff9c4; padding: 1px 4px; border-radius: 3px; }
+
+/* Perguntas */
+.bloco-perguntas { padding: 16px 18px; }
+.bloco-perguntas-label {
+  font-weight: 700; font-size: 13px; color: var(--azul);
+  margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px;
+}
+.pergunta { margin-bottom: 18px; }
+.pergunta-texto {
+  font-weight: 700; font-size: 14px; color: var(--texto);
+  margin-bottom: 8px; line-height: 1.5;
+}
+.pergunta-campo {
+  width: 100%; min-height: 70px; padding: 10px 14px;
+  border: 2px solid var(--borda); border-radius: 10px;
+  font-family: 'Quicksand', sans-serif; font-size: 14px;
+  resize: vertical; transition: border-color 0.3s;
+  color: var(--texto); background: #fafafa;
+}
+.pergunta-campo:focus { outline: none; border-color: var(--azul); background: #fff; }
+.pergunta-campo.preenchida { border-color: var(--verde); background: var(--verde-bg); }
+.pergunta-campo:disabled { background: var(--cinza-bg); color: var(--texto2); }
+
+/* Resposta modelo */
+.resposta-modelo {
+  display: none;
+  background: var(--verde-bg);
+  border: 1px solid #a5d6a7;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #1b5e20;
+  animation: surgir 0.3s ease;
+}
+.resposta-modelo-label {
+  font-weight: 700; font-size: 12px; color: var(--verde);
+  margin-bottom: 4px;
+}
+
+/* Autoavaliação */
+.autoavaliacao {
+  display: none; margin-top: 8px;
+  gap: 8px;
+}
+.autoavaliacao.visivel { display: flex; animation: surgir 0.3s ease; }
+.btn-avaliacao {
+  flex: 1;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 2px solid var(--borda);
+  background: var(--card);
+  font-family: 'Quicksand', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: var(--texto2);
+}
+.btn-avaliacao.acertei:hover, .btn-avaliacao.acertei.selecionado {
+  background: var(--verde-bg); border-color: var(--verde); color: var(--verde);
+}
+.btn-avaliacao.revisar:hover, .btn-avaliacao.revisar.selecionado {
+  background: var(--amarelo-bg); border-color: var(--amarelo); color: #e65100;
+}
+
+/* Ações */
+.bloco-acoes {
+  padding: 14px 18px;
+  border-top: 1px solid var(--borda);
+  text-align: center;
+}
+.aviso-preencher {
+  display: block; font-size: 12px; color: var(--texto3);
+  margin-bottom: 10px; font-style: italic;
+}
+.btn-conferir, .btn-proximo {
+  width: 100%; padding: 12px; border: none; border-radius: 10px;
+  font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 15px;
+  cursor: pointer; transition: all 0.3s; margin-bottom: 6px;
+}
+.btn-conferir {
+  background: var(--azul); color: #fff;
+}
+.btn-conferir.desabilitado {
+  background: var(--cinza-bg); color: var(--texto3); cursor: not-allowed;
+}
+.btn-conferir.ativo { background: var(--azul); color: #fff; }
+.btn-conferir.ativo:hover { background: #0d47a1; }
+.btn-proximo {
+  display: none;
+  background: var(--verde); color: #fff;
+}
+.btn-proximo:hover { background: #1b5e20; }
+
+/* Pegadinhas e Conclusão */
+.pegadinhas-card {
+  display: none;
+  background: var(--card);
+  border: 2px solid #ef9a9a;
+  border-radius: var(--raio);
+  overflow: hidden;
+  margin-bottom: 16px;
+  box-shadow: var(--sombra);
+}
+.pegadinhas-card.visivel { display: block; animation: surgir 0.4s ease; }
+.pegadinhas-header {
+  background: linear-gradient(135deg, #ef5350, #c62828);
+  color: #fff;
+  padding: 14px 18px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 16px;
+}
+.pegadinhas-body { padding: 16px 18px; }
+.pegadinha-item {
+  padding: 10px 14px;
+  border-left: 4px solid #ef5350;
+  background: #fff5f5;
+  border-radius: 0 10px 10px 0;
+  margin-bottom: 10px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--texto);
+}
+.conclusao {
+  display: none;
+  background: var(--card);
+  border-radius: var(--raio);
+  padding: 30px 20px;
+  text-align: center;
+  box-shadow: var(--sombra);
+}
+.conclusao.visivel { display: block; animation: surgir 0.4s ease; }
+.conclusao-emoji { font-size: 50px; margin-bottom: 10px; }
+.conclusao-titulo {
+  font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 22px;
+  color: var(--verde); margin-bottom: 10px;
+}
+.conclusao-msg { font-size: 14px; color: var(--texto2); margin-bottom: 20px; line-height: 1.6; }
+.conclusao-stats {
+  display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;
+}
+.stat-box { text-align: center; }
+.stat-num { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 28px; }
+.stat-num.verde { color: var(--verde); }
+.stat-num.amarelo { color: var(--amarelo); }
+.stat-label { font-size: 12px; color: var(--texto3); font-weight: 600; }
+
+@media (max-width: 480px) {
+  .bloco-texto, .bloco-perguntas, .bloco-acoes { padding: 14px 14px; }
+  .progress-dot { width: 22px; height: 22px; font-size: 9px; }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>📖 Leitura Guiada Interativa</h1>
+  <p>Português · Caps. 5 & 6 · Sempre tem uma primeira vez / Quem é esse cara?</p>
+</div>
+
+<!-- SALVAMENTO -->
+<div class="save-panel">
+  <div class="save-info">
+    <span>💾</span>
+    <span id="saveStatus">Nenhum progresso salvo</span>
+  </div>
+  <div class="save-btns">
+    <button class="save-btn" onclick="exportarProgresso()">📥 Exportar</button>
+    <button class="save-btn" onclick="document.getElementById('importFile').click()">📤 Importar</button>
+    <input type="file" id="importFile" accept=".json" style="display:none" onchange="importarProgresso(event)">
+    <button class="save-btn danger" onclick="zerarTudo()">🗑️ Zerar</button>
+  </div>
+</div>
+
+<!-- PROGRESSO -->
+<div class="progress-container">
+  <div class="progress-info">
+    <span id="progTexto">Bloco 1 de 9</span>
+    <span id="progPct">0%</span>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progFill"></div></div>
+  <div class="progress-blocos" id="progDots"></div>
+</div>
+
+<!-- CONTEÚDO -->
+<div class="content" id="conteudo"></div>
+
+<script>
+const STORAGE_KEY = 'lg_portugues_5_6';
+const TOTAL = 9;
+
+const BLOCOS = [
+  // ═══ BLOCOS 1-3: REFORÇO SUJEITO & PREDICADO (EXTRA) ═══
+  {
+    titulo: "Reforço — O que é oração, sujeito e predicado?",
+    reforco: true,
+    textos: [
+      "Antes de começar o conteúdo dos capítulos, vamos reforçar um assunto que é a base de tudo: <strong>sujeito e predicado</strong>. Se você dominar isso, o resto fica fácil!",
+      "Primeiro, o básico: uma <strong>oração</strong> é uma frase que obrigatoriamente tem verbo. Sem verbo, não é oração — é só frase. Exemplo: \"Que ótimo!\" é frase, mas não é oração (não tem verbo). Já \"O filme <strong>agradou</strong> a todos\" é oração (tem o verbo agradar).",
+      "Dentro de toda oração existem dois elementos essenciais: o <strong>sujeito</strong> e o <strong>predicado</strong>. Pense assim: o <strong>sujeito</strong> é DE QUEM ou DO QUE se fala. O <strong>predicado</strong> é O QUE SE FALA sobre ele. O verbo SEMPRE pertence ao predicado.",
+      "Curiosidade: a palavra \"sujeito\" vem do latim <strong>subjectus</strong>, que significa \"o que está por baixo\" — ou seja, é o elemento que sustenta a ação. Já o predicado é quem carrega a informação principal."
+    ],
+    perguntas: [
+      { texto: "Qual a diferença entre frase e oração?", modelo: "Frase é qualquer enunciado com sentido completo (pode ou não ter verbo). Oração é um tipo de frase que obrigatoriamente tem verbo. Toda oração é frase, mas nem toda frase é oração." },
+      { texto: "O que é o sujeito de uma oração?", modelo: "É o termo sobre o qual se fala na oração — de quem ou do que se diz alguma coisa. É o elemento que sustenta a ação do verbo." },
+      { texto: "O que é o predicado?", modelo: "É tudo o que se declara sobre o sujeito. Contém sempre o verbo da oração. É a informação dada sobre o sujeito." }
+    ]
+  },
+  {
+    titulo: "Reforço — Como encontrar o sujeito (método da pergunta)",
+    reforco: true,
+    textos: [
+      "O jeito mais fácil de achar o sujeito é fazer uma pergunta ao verbo: <strong>QUEM?</strong> ou <strong>O QUÊ?</strong>",
+      "Veja: \"<strong>O cachorro</strong> rosnou para o desconhecido.\" → Quem rosnou? → <strong>O cachorro</strong> = sujeito. O resto (\"rosnou para o desconhecido\") = predicado.",
+      "Outro exemplo: \"<strong>As férias</strong> chegaram.\" → O que chegou? → <strong>As férias</strong> = sujeito. \"Chegaram\" = predicado.",
+      "Cuidado! O sujeito pode ser uma palavra só ou um grupo de palavras. Em \"<strong>Minha prima mais nova</strong> comprou o vestido\", o sujeito inteiro é \"Minha prima mais nova\" (não é só \"prima\"). O verbo concorda com ele: ela comprou."
+    ],
+    perguntas: [
+      { texto: "Na frase 'Os alunos estudaram para a prova', quem é o sujeito e quem é o predicado?", modelo: "Sujeito: 'Os alunos' (quem estudou?). Predicado: 'estudaram para a prova' (o que se diz sobre os alunos)." },
+      { texto: "Na frase 'A tempestade destruiu as árvores', qual é o sujeito? Como você descobriu?", modelo: "O sujeito é 'A tempestade'. Descobri perguntando ao verbo: O que destruiu? → A tempestade. O predicado é 'destruiu as árvores'." },
+      { texto: "Por que o sujeito pode ser mais de uma palavra?", modelo: "Porque o sujeito pode ser acompanhado de outras palavras que o descrevem (artigos, adjetivos). Em 'O gato preto dormiu', o sujeito é 'O gato preto' inteiro, não só 'gato'." }
+    ]
+  },
+  {
+    titulo: "Reforço — Sujeito fora de lugar (ordem invertida)",
+    reforco: true,
+    textos: [
+      "A maioria das frases segue a <strong>ordem direta</strong>: primeiro o sujeito, depois o predicado. Exemplo: \"<strong>O cinema</strong> era apoteótico.\" (sujeito → predicado).",
+      "Mas em português, o sujeito pode aparecer em TRÊS posições diferentes: no <strong>início</strong>, no <strong>meio</strong> ou no <strong>final</strong> da frase. Quando o sujeito não está no início, dizemos que a frase está na <strong>ordem inversa</strong>.",
+      "Exemplos de ordem inversa: \"Infelizmente, <strong>o cinema</strong> fechou em 1994.\" (sujeito no meio). \"Saiu no meio do filme <strong>o aluno aborrecido</strong>.\" (sujeito no final!). \"Chegaram <strong>todas as crianças</strong>.\" (sujeito depois do verbo).",
+      "É por isso que NÃO basta olhar a primeira palavra da frase para achar o sujeito. O macete que SEMPRE funciona é perguntar <strong>QUEM</strong> ou <strong>O QUÊ</strong> ao verbo, não importa onde o sujeito esteja escondido."
+    ],
+    perguntas: [
+      { texto: "Na frase 'Chegaram todos os convidados', onde está o sujeito? No início ou no final?", modelo: "O sujeito está no final: 'todos os convidados'. A frase está na ordem inversa. Quem chegou? → todos os convidados." },
+      { texto: "Reescreva 'Saiu do cinema o aluno aborrecido' na ordem direta (sujeito primeiro).", modelo: "'O aluno aborrecido saiu do cinema.' — na ordem direta, o sujeito vem primeiro e o predicado depois." },
+      { texto: "Por que é importante saber que o sujeito pode mudar de posição?", modelo: "Porque na prova, muitas questões colocam o sujeito no meio ou no final da frase para confundir. Se você só olhar a primeira palavra, vai errar. O macete é sempre perguntar QUEM ou O QUÊ ao verbo." }
+    ]
+  },
+
+  // ═══ BLOCOS 4-9: CONTEÚDO DOS CAPÍTULOS ═══
+  {
+    titulo: "Frase — Sentido completo (Cap. 5)",
+    textos: [
+      "<strong>Frase</strong> é um enunciado que, em determinada situação de comunicação, tem sentido para os interlocutores. Pode conter uma, duas ou mais palavras.",
+      "Mesmo contendo apenas uma palavra, se tem sentido completo, o enunciado pode ser considerado uma frase. Assim, uma placa de trânsito \"Pare\" é uma frase em um cruzamento de ruas, mas não é uma frase se colocada debaixo de um sofá — porque perde o sentido.",
+      "Os verbos não são obrigatórios em uma frase. Assim, uma frase pode ou não ter verbos. A frase SEM verbo é chamada de <strong>frase nominal</strong>. Exemplo: \"Que ótimo!\" ou \"Pura bagunça!\". A frase COM verbo é chamada de <strong>frase verbal</strong>. Exemplo: \"Assim <strong>está</strong> ótimo!\"",
+      "As frases nominais são mais estáveis. As verbais, por envolverem diferentes sujeitos e suas ações, são mais dinâmicas e podem ser classificadas em <strong>período simples</strong> e <strong>período composto</strong>."
+    ],
+    perguntas: [
+      { texto: "Uma frase precisa ter verbo para ser frase? Explique.", modelo: "Não! Uma frase só precisa ter sentido completo numa situação de comunicação. 'Fogo!' é frase mesmo sem verbo. Se tem verbo, é frase verbal. Se não tem, é frase nominal." },
+      { texto: "Qual a diferença entre frase nominal e frase verbal? Dê um exemplo de cada.", modelo: "Frase nominal: sem verbo. Ex: 'Sempre muita diversão!' Frase verbal: com verbo. Ex: 'Os adolescentes adoram se juntar para ver filmes.'" },
+      { texto: "A palavra 'Demais!' pode ser uma frase? Por quê?", modelo: "Sim! Se tiver sentido completo no contexto (alguém acabou de ver algo impressionante e diz 'Demais!'), é uma frase nominal. Mesmo com uma palavra só." }
+    ]
+  },
+  {
+    titulo: "Período Simples e Composto (Cap. 5)",
+    textos: [
+      "A frase verbal, por conter verbos, estabelece diferentes relações entre os sujeitos e suas ações. Para facilitar o estudo dessas relações, subdividimos as frases verbais em: <strong>Período simples</strong> — frase verbal que contém apenas um verbo. <strong>Período composto</strong> — frase verbal que possui dois ou mais verbos.",
+      "Exemplo de período simples: \"<strong>Adorei</strong> o filme.\" (1 verbo). Exemplo de período composto: \"<strong>Adorei</strong> o filme e <strong>recomendei</strong>-o a todos os meus amigos.\" (2 verbos = 2 orações).",
+      "Fique atento às <strong>locuções verbais</strong>! Aquelas que podem ser trocadas por um único verbo determinam um período simples. Exemplo: \"Ela <strong>vai fazer</strong> pipoca?\" → vai fazer = fará → <strong>Período simples</strong>. Já em \"Eu <strong>preciso consertar</strong> minha tevê.\" → preciso consertar = dois verbos independentes → <strong>Período composto</strong>.",
+      "Há, em língua portuguesa, quatro sinais de pontuação que encerram frases: ponto-final (declara algo), ponto de exclamação (expressa sentimento ou dá ordem), ponto de interrogação (faz uma pergunta) e reticências (expressa uma ideia inacabada). Não confunda frase com parágrafo: um só parágrafo pode ter várias frases."
+    ],
+    perguntas: [
+      { texto: "Qual a diferença entre período simples e composto? Como você descobre?", modelo: "Período simples tem 1 verbo (ou 1 locução verbal), formando 1 oração. Período composto tem 2+ verbos independentes, formando 2+ orações. Descobre contando os verbos." },
+      { texto: "Por que 'Ela vai fazer pipoca' é período simples se tem dois verbos?", modelo: "Porque 'vai fazer' é uma locução verbal — os dois verbos juntos formam uma ação só (= fará). Locução verbal conta como 1 verbo." },
+      { texto: "'Eu nunca acreditei que você iria embora.' — Período simples ou composto? Quantos verbos?", modelo: "Período composto. Tem 3 verbos: 'acreditei', 'iria' e 'embora' (ir embora). São verbos independentes, então formam um período composto." }
+    ]
+  },
+  {
+    titulo: "Hífen com prefixo \"pre-\" (Cap. 5)",
+    textos: [
+      "Em língua portuguesa, o uso do prefixo \"pre-\" influencia não só o uso do hífen como também o uso do acento gráfico. A regra depende da <strong>pronúncia</strong>.",
+      "Nos casos em que o prefixo é <strong>tônico</strong>, lido com independência e timbre aberto, ele recebe hífen e acento gráfico. Veja: <strong>Pré-escola, pré-moldado, pré-datado, pré-natal</strong>. Perceba que o \"PRÉ\" tem som forte e aberto.",
+      "Já nos casos em que o prefixo é <strong>átono</strong>, lido com entonação conjunta a outras palavras e com timbre mais fechado, ele permanece sem hífen e sem acento gráfico: <strong>Pressupor, predizer, prejulgar, prever</strong>. O \"pre\" tem som fraco e grudado.",
+      "A dica prática: fale a palavra em voz alta. Se o \"pré\" soa forte e separado, escreva com hífen e acento. Se o \"pre\" soa fraco e colado à próxima sílaba, escreva tudo junto sem nada."
+    ],
+    perguntas: [
+      { texto: "Quando o prefixo 'pre-' leva hífen e acento?", modelo: "Quando é tônico — pronunciado com som forte, aberto e independente. Ex: pré-escola, pré-natal. O 'PRÉ' soa separado e com força." },
+      { texto: "Complete: 'Pre-' + 'olímpico' = ? E 'pre-' + 'ver' = ?", modelo: "Pré-olímpico (som forte → com hífen e acento). Prever (som fraco → tudo junto, sem hífen, sem acento)." },
+      { texto: "Qual o macete para nunca errar o hífen com 'pre-'?", modelo: "Falar a palavra em voz alta. Se o 'pré' tem som forte e independente → hífen + acento. Se o 'pre' é fraco e grudado → junto, sem nada." }
+    ]
+  },
+  {
+    titulo: "Uso de \"mal\" e \"mau\" (Cap. 6)",
+    textos: [
+      "Em língua portuguesa, \"mal\" e \"mau\", embora tenham sentidos aproximados, são palavras diferentes.",
+      "<strong>Mal</strong> pode ser um substantivo ou um advérbio e é o contrário de \"bem\". Veja: \"Que <strong>mal</strong> eu lhe fiz?\" (substantivo = a coisa ruim). \"Alguém o tratou <strong>mal</strong> por aqui?\" (advérbio = de forma ruim, contrário de bem).",
+      "<strong>Mau</strong> é um adjetivo e tem o sentido contrário de \"bom\". Observe: \"Esse é um <strong>mau</strong> exemplo de cidadania.\" (= Esse é um bom exemplo? Faz sentido trocar → é MAU com U).",
+      "O macete infalível: quando estiver em dúvida, tente trocar pela palavra contrária. Se cabe <strong>BEM</strong>, escreva MAL (com L). Se cabe <strong>BOM</strong>, escreva MAU (com U). Funciona em 100% dos casos!"
+    ],
+    perguntas: [
+      { texto: "Complete com 'mal' ou 'mau': 'A menina reagiu muito ___ à notícia.'", modelo: "'Mal' — porque é advérbio (como ela reagiu? Reagiu mal = contrário de reagiu BEM). Troque por 'bem' e veja que encaixa." },
+      { texto: "Complete: 'Não desejo seu ___. Apenas percebo que você é um ___ caráter.'", modelo: "Primeiro: 'mal' (substantivo = contrário de bem, a coisa ruim). Segundo: 'mau' (adjetivo = contrário de bom, qualifica 'caráter')." },
+      { texto: "'Mal-humorado' se escreve com L ou U? E 'mau humor'?", modelo: "Mal-humorado (com L) = contrário de bem-humorado. Mau humor (com U) = contrário de bom humor. A lógica é sempre a mesma: trocar por bem/bom." }
+    ]
+  },
+  {
+    titulo: "Oração e termos essenciais — Sujeito e Predicado (Cap. 6)",
+    textos: [
+      "A <strong>sintaxe</strong> é a área da Gramática que estuda a organização e a combinação das palavras nas mais diferentes frases que utilizamos para nos comunicar. Como você já sabe, uma frase pode ou não conter verbos.",
+      "Cada verbo de um período demarca a existência de uma <strong>oração</strong>. Oração é todo enunciado que se constitui em torno de um verbo ou de uma locução verbal. \"Recomendei o filme a meu amigo\" → 1 verbo = 1 oração. \"Meu amigo <strong>assistiu</strong> ao filme e <strong>aprovou</strong> meu palpite\" → 2 verbos = 2 orações.",
+      "Em uma oração, dois termos possuem relação direta de interdependência: o <strong>sujeito</strong> e o <strong>predicado</strong>. Sujeito é o ser de quem se declara algo no predicado, ou seja, é o termo a quem o predicado se refere. Predicado é tudo o que se declara a respeito do sujeito.",
+      "O sujeito e o predicado não têm ordem certa na frase. Cada usuário constrói suas frases de acordo com os objetivos de sua comunicação. \"A Joana vem aí...\" enfatiza o sujeito \"Joana\". \"Vem aí a Joana...\" enfatiza o fato de ela vir. Em língua portuguesa, portanto, <strong>a ordem dos fatores altera, sim, o produto!</strong>"
+    ],
+    perguntas: [
+      { texto: "O que a sintaxe estuda?", modelo: "A sintaxe estuda a organização e combinação das palavras dentro das frases. É a parte da gramática que analisa como as palavras se relacionam umas com as outras." },
+      { texto: "Na frase 'O filme agradou a todos', identifique o sujeito e o predicado.", modelo: "Sujeito: 'O filme' (de quem se fala? Quem agradou?). Predicado: 'agradou a todos' (o que se diz sobre o filme). O verbo 'agradou' pertence ao predicado." },
+      { texto: "Por que a ordem do sujeito na frase pode mudar o sentido/destaque?", modelo: "Porque ao colocar o sujeito no início, ele recebe destaque. Ao colocar no final (ordem inversa), o destaque vai para a ação/predicado. 'A Joana vem aí' destaca Joana. 'Vem aí a Joana' destaca a vinda dela." }
+    ]
+  },
+  {
+    titulo: "Sujeito em diferentes posições — Exercitando (Cap. 6)",
+    textos: [
+      "Vamos praticar a identificação do sujeito em diferentes posições. Lembre-se: o macete é sempre perguntar <strong>QUEM</strong> ou <strong>O QUÊ</strong> ao verbo da oração.",
+      "Frase 1: \"<strong>O filme</strong> agradou a todos.\" → Sujeito no início (ordem direta). Quem agradou? O filme.",
+      "Frase 2: \"<strong>Eu</strong> me lembro com clareza dos detalhes daquele cinema.\" → Sujeito no início. Quem se lembra? Eu.",
+      "Frase 3: \"Saiu no meio do filme <strong>o aluno aborrecido</strong>.\" → Sujeito no final! (ordem inversa). Quem saiu? O aluno aborrecido. Frase 4: \"Infelizmente <strong>o cinema</strong> fechou em 1994.\" → Sujeito no meio. O que fechou? O cinema. Frase 5: \"Hoje <strong>o prédio</strong> está abandonado.\" → Sujeito no meio, entre o advérbio e o predicado."
+    ],
+    perguntas: [
+      { texto: "Identifique o sujeito: 'Agradeço aos meus pais, Ana e Fernando, uma dona de casa e um metalúrgico.'", modelo: "O sujeito é oculto/desinencial: 'Eu' (quem agradece? Eu agradeço). O sujeito não está escrito, mas sabemos pela conjugação do verbo 'agradeço' (1ª pessoa do singular)." },
+      { texto: "Na frase 'Já naquela época o cinema era apoteótico', qual é o sujeito e o predicado?", modelo: "Sujeito: 'o cinema' (está no meio da frase). Predicado: 'era apoteótico'. 'Já naquela época' é um advérbio de tempo, não faz parte do sujeito." },
+      { texto: "Reescreva 'Grandes são as oportunidades' colocando o sujeito no início (ordem direta).", modelo: "'As oportunidades são grandes.' Na ordem direta, o sujeito 'as oportunidades' vem primeiro, seguido do predicado 'são grandes'." }
+    ]
+  }
+];
+
+const PEGADINHAS = [
+  "📌 <strong>\"Demais!\" é frase ou oração?</strong> — É frase (tem sentido), mas NÃO é oração (não tem verbo). Na prova, muita gente confunde!",
+  "📌 <strong>Locução verbal × dois verbos</strong> — \"Vai fazer\" (locução = 1 verbo = período simples). \"Preciso consertar\" (2 verbos independentes = período composto). A diferença: locução pode ser substituída por UM verbo só.",
+  "📌 <strong>\"Mal-humorado\" × \"mau humor\"</strong> — Com L (= bem-humorado). Com U (= bom humor). A prova ADORA essa!",
+  "📌 <strong>Sujeito no final</strong> — \"Chegaram os alunos\" → quem chegou? OS ALUNOS (sujeito no final). Não confunda com o verbo!",
+  "📌 <strong>\"Pré-escola\" × \"prever\"</strong> — Ambos com \"pre\", mas um tem hífen e outro não. Fale em voz alta: som forte → hífen + acento. Som fraco → junto.",
+  "📌 <strong>Frase ≠ parágrafo</strong> — Um parágrafo pode ter VÁRIAS frases! Cada frase termina com um ponto (final, exclamação, interrogação ou reticências)."
+];
+
+// ══ ESTADO ══
+let blocoAtual = 0;
+let blocosCompletos = new Array(TOTAL).fill(false);
+let respostasSalvas = {};
+let avaliacoes = [];
+
+// ══ LOCALSTORAGE ══
+function salvarProgresso() {
+  const dados = { blocoAtual, blocosCompletos, respostasSalvas, avaliacoes, timestamp: new Date().toISOString() };
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(dados));
+    const dt = new Date();
+    document.getElementById('saveStatus').textContent = `Salvo em ${dt.toLocaleDateString('pt-BR')} às ${dt.toLocaleTimeString('pt-BR')}`;
+  } catch(e) {}
+}
+
+function carregarProgresso() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return false;
+    const d = JSON.parse(raw);
+    blocoAtual = d.blocoAtual || 0;
+    blocosCompletos = d.blocosCompletos || new Array(TOTAL).fill(false);
+    respostasSalvas = d.respostasSalvas || {};
+    avaliacoes = d.avaliacoes || [];
+    if (d.timestamp) {
+      const dt = new Date(d.timestamp);
+      document.getElementById('saveStatus').textContent = `Salvo em ${dt.toLocaleDateString('pt-BR')} às ${dt.toLocaleTimeString('pt-BR')}`;
+    }
+    return true;
+  } catch(e) { return false; }
+}
+
+function exportarProgresso() {
+  const dados = { blocoAtual, blocosCompletos, respostasSalvas, avaliacoes, timestamp: new Date().toISOString() };
+  const blob = new Blob([JSON.stringify(dados, null, 2)], {type: 'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'leitura_guiada_portugues_5_6.json'; a.click();
+  URL.revokeObjectURL(url);
+}
+
+function importarProgresso(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    try {
+      const d = JSON.parse(ev.target.result);
+      blocoAtual = d.blocoAtual || 0;
+      blocosCompletos = d.blocosCompletos || new Array(TOTAL).fill(false);
+      respostasSalvas = d.respostasSalvas || {};
+      avaliacoes = d.avaliacoes || [];
+      salvarProgresso();
+      location.reload();
+    } catch(err) { alert('Arquivo inválido.'); }
+  };
+  reader.readAsText(file);
+}
+
+function zerarTudo() {
+  if (!confirm('Tem certeza? Todo o progresso será apagado!')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  location.reload();
+}
+
+// ══ INICIALIZAÇÃO ══
+function init() {
+  carregarProgresso();
+
+  const dots = document.getElementById('progDots');
+  for (let i = 0; i < TOTAL; i++) {
+    const dot = document.createElement('div');
+    dot.className = 'progress-dot';
+    dot.id = `dot${i}`;
+    dot.textContent = i + 1;
+    if (BLOCOS[i].reforco) dot.classList.add('reforco');
+    
+    if (blocosCompletos[i]) {
+      dot.classList.add('completo');
+    } else if (i === blocoAtual) {
+      dot.classList.add('atual');
+    } else if (i > blocoAtual) {
+      dot.classList.add('bloqueado');
+    }
+    dot.addEventListener('click', () => irParaBloco(i));
+    dots.appendChild(dot);
+  }
+
+  // Dot de pegadinhas
+  const dotP = document.createElement('div');
+  dotP.className = 'progress-dot bloqueado';
+  dotP.id = 'dotP';
+  dotP.textContent = '⚠';
+  dotP.style.fontSize = '12px';
+  if (blocosCompletos.every(b => b)) dotP.classList.replace('bloqueado', 'completo');
+  dots.appendChild(dotP);
+
+  // Checar se todos completos
+  if (blocosCompletos.every(b => b)) {
+    mostrarFinal();
+  } else {
+    renderizarBloco(blocoAtual);
+  }
+  atualizarProgresso();
+}
+
+function renderizarBloco(idx) {
+  const area = document.getElementById('conteudo');
+  area.innerHTML = '';
+  const b = BLOCOS[idx];
+
+  let html = `<div class="bloco visivel" id="bloco${idx}">
+    <div class="bloco-header ${b.reforco ? 'reforco' : ''}">
+      <div class="bloco-num">${idx+1}</div>
+      <div class="bloco-titulo">${b.titulo}</div>
+      ${b.reforco ? '<span class="bloco-tag">REFORÇO</span>' : ''}
+    </div>
+    <div class="bloco-texto">
+      <div class="bloco-texto-label ${b.reforco ? 'reforco' : ''}">${b.reforco ? '🎯 Material de Reforço' : '📖 Texto do Capítulo'}</div>
+      ${b.textos.map(t => `<p>${t}</p>`).join('')}
+    </div>
+    <div class="bloco-perguntas">
+      <div class="bloco-perguntas-label">✏️ Responda</div>
+      ${b.perguntas.map((p, pi) => `
+        <div class="pergunta" id="perg${idx}_${pi}">
+          <div class="pergunta-texto">${pi+1}. ${p.texto}</div>
+          <textarea class="pergunta-campo" id="campo${idx}_${pi}"
+            placeholder="Escreva sua resposta aqui..."
+            oninput="verificarCampos(${idx})"
+            ${blocosCompletos[idx] ? 'disabled' : ''}></textarea>
+          <div class="resposta-modelo" id="modelo${idx}_${pi}">
+            <div class="resposta-modelo-label">📋 Resposta Modelo</div>
+            ${p.modelo}
+          </div>
+          <div class="autoavaliacao" id="avaliacao${idx}_${pi}">
+            <button class="btn-avaliacao acertei" onclick="avaliar(${idx},${pi},'acertei')">✅ Acertei</button>
+            <button class="btn-avaliacao revisar" onclick="avaliar(${idx},${pi},'revisar')">📝 Preciso revisar</button>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+    <div class="bloco-acoes" id="acoes${idx}">
+      <span class="aviso-preencher" id="aviso${idx}">Preencha todas as respostas antes de conferir</span>
+      <button class="btn-conferir desabilitado" id="btnConferir${idx}" onclick="conferir(${idx})">
+        Conferir Minhas Respostas
+      </button>
+      <button class="btn-proximo" id="btnProximo${idx}" onclick="proximoBloco(${idx})">
+        ${idx < TOTAL - 1 ? 'Próximo Bloco →' : 'Ver Pegadinhas →'}
+      </button>
+    </div>
+  </div>`;
+  area.innerHTML = html;
+
+  // RESTAURAR se já completo
+  if (blocosCompletos[idx]) {
+    for (let pi = 0; pi < b.perguntas.length; pi++) {
+      const campo = document.getElementById(`campo${idx}_${pi}`);
+      const chave = `${idx}_${pi}`;
+      if (respostasSalvas[chave]) {
+        campo.value = respostasSalvas[chave];
+        campo.classList.add('preenchida');
+        campo.disabled = true;
+      }
+      document.getElementById(`modelo${idx}_${pi}`).style.display = 'block';
+      const avalContainer = document.getElementById(`avaliacao${idx}_${pi}`);
+      avalContainer.classList.add('visivel');
+      const avalSalva = avaliacoes.find(a => a.bloco === idx && a.pergunta === pi);
+      if (avalSalva) {
+        avalContainer.querySelector(avalSalva.resultado === 'acertei' ? '.acertei' : '.revisar').classList.add('selecionado');
+      }
+    }
+    document.getElementById(`btnConferir${idx}`).style.display = 'none';
+    const btnProx = document.getElementById(`btnProximo${idx}`);
+    btnProx.style.display = 'block';
+    btnProx.textContent = idx < TOTAL - 1 ? 'Próximo Bloco →' : 'Ver Pegadinhas →';
+  }
+
+  atualizarProgresso();
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function verificarCampos(idx) {
+  const b = BLOCOS[idx];
+  let todos = true;
+  for (let pi = 0; pi < b.perguntas.length; pi++) {
+    const campo = document.getElementById(`campo${idx}_${pi}`);
+    if (campo.value.trim().length < 3) {
+      todos = false;
+      campo.classList.remove('preenchida');
+    } else {
+      campo.classList.add('preenchida');
+    }
+  }
+  const btn = document.getElementById(`btnConferir${idx}`);
+  if (todos) { btn.classList.remove('desabilitado'); btn.classList.add('ativo'); }
+  else { btn.classList.add('desabilitado'); btn.classList.remove('ativo'); }
+}
+
+function conferir(idx) {
+  const b = BLOCOS[idx];
+  for (let pi = 0; pi < b.perguntas.length; pi++) {
+    if (document.getElementById(`campo${idx}_${pi}`).value.trim().length < 3) {
+      document.getElementById(`aviso${idx}`).style.display = 'block';
+      return;
+    }
+  }
+  document.getElementById(`aviso${idx}`).style.display = 'none';
+
+  for (let pi = 0; pi < b.perguntas.length; pi++) {
+    const campo = document.getElementById(`campo${idx}_${pi}`);
+    respostasSalvas[`${idx}_${pi}`] = campo.value;
+    campo.disabled = true;
+    document.getElementById(`modelo${idx}_${pi}`).style.display = 'block';
+    document.getElementById(`avaliacao${idx}_${pi}`).classList.add('visivel');
+  }
+  document.getElementById(`btnConferir${idx}`).style.display = 'none';
+  salvarProgresso();
+}
+
+function avaliar(idx, pi, resultado) {
+  const container = document.getElementById(`avaliacao${idx}_${pi}`);
+  container.querySelectorAll('.btn-avaliacao').forEach(b => b.classList.remove('selecionado'));
+  container.querySelector(resultado === 'acertei' ? '.acertei' : '.revisar').classList.add('selecionado');
+
+  const existente = avaliacoes.findIndex(a => a.bloco === idx && a.pergunta === pi);
+  if (existente >= 0) avaliacoes[existente].resultado = resultado;
+  else avaliacoes.push({bloco: idx, pergunta: pi, resultado});
+
+  const avaliadasNoBloco = avaliacoes.filter(a => a.bloco === idx).length;
+  if (avaliadasNoBloco === BLOCOS[idx].perguntas.length) {
+    document.getElementById(`btnProximo${idx}`).style.display = 'block';
+  }
+  salvarProgresso();
+}
+
+function proximoBloco(idx) {
+  blocosCompletos[idx] = true;
+
+  const dot = document.getElementById(`dot${idx}`);
+  dot.classList.remove('atual');
+  dot.classList.add('completo');
+
+  if (idx < TOTAL - 1) {
+    blocoAtual = idx + 1;
+    const nextDot = document.getElementById(`dot${blocoAtual}`);
+    nextDot.classList.remove('bloqueado');
+    nextDot.classList.add('atual');
+    renderizarBloco(blocoAtual);
+  } else {
+    document.getElementById('dotP').classList.replace('bloqueado', 'completo');
+    mostrarFinal();
+  }
+  atualizarProgresso();
+  salvarProgresso();
+}
+
+function irParaBloco(idx) {
+  if (idx > blocoAtual && !blocosCompletos[idx]) return;
+  if (blocosCompletos[idx] || idx === blocoAtual) renderizarBloco(idx);
+}
+
+function atualizarProgresso() {
+  const completos = blocosCompletos.filter(b => b).length;
+  const pct = Math.round((completos / TOTAL) * 100);
+  document.getElementById('progTexto').textContent = completos === TOTAL
+    ? '✅ Leitura Guiada Completa!'
+    : `Bloco ${blocoAtual + 1} de ${TOTAL}`;
+  document.getElementById('progPct').textContent = `${pct}%`;
+  document.getElementById('progFill').style.width = `${pct}%`;
+}
+
+function mostrarFinal() {
+  const area = document.getElementById('conteudo');
+  const acertos = avaliacoes.filter(a => a.resultado === 'acertei').length;
+  const revisoes = avaliacoes.filter(a => a.resultado === 'revisar').length;
+
+  let html = `<div class="pegadinhas-card visivel">
+    <div class="pegadinhas-header">⚠️ Pegadinhas Mais Comuns</div>
+    <div class="pegadinhas-body">
+      ${PEGADINHAS.map(p => `<div class="pegadinha-item">${p}</div>`).join('')}
+    </div>
+  </div>
+  <div class="conclusao visivel">
+    <div class="conclusao-emoji">🎉</div>
+    <div class="conclusao-titulo">Leitura Guiada Completa!</div>
+    <div class="conclusao-msg">Você completou todos os ${TOTAL} blocos. Veja seu resumo de autoavaliação:</div>
+    <div class="conclusao-stats">
+      <div class="stat-box">
+        <div class="stat-num verde">${acertos}</div>
+        <div class="stat-label">Acertei</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num amarelo">${revisoes}</div>
+        <div class="stat-label">Preciso revisar</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" style="color:var(--azul)">${TOTAL}</div>
+        <div class="stat-label">Blocos completos</div>
+      </div>
+    </div>
+  </div>`;
+  area.innerHTML = html;
+  document.getElementById('progTexto').textContent = '✅ Leitura Guiada Completa!';
+  document.getElementById('progPct').textContent = '100%';
+  document.getElementById('progFill').style.width = '100%';
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+init();
+</script>
+</body>
+</html>

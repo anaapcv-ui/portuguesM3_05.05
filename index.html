@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kit de Estudos — Português Caps. 5 & 6 | 7º Ano</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fafaf8;--surface:#fff;--surface-alt:#f5f3ef;--border:#e8e4dd;--text:#2c2c2c;--text-soft:#6b6560;--text-muted:#9a948d;--accent:#d4a04a;--accent-soft:rgba(212,160,74,0.12);--accent-dark:#b8872e;--green:#5a8a6a;--green-soft:rgba(90,138,106,0.1);--blue:#5a7a9a;--blue-soft:rgba(90,122,154,0.1);--rose:#b56b7a;--rose-soft:rgba(181,107,122,0.1);--purple:#7a6a9a;--purple-soft:rgba(122,106,154,0.1);--radius:12px;--shadow-sm:0 1px 3px rgba(0,0,0,0.04),0 1px 2px rgba(0,0,0,0.06);--shadow-md:0 4px 12px rgba(0,0,0,0.06),0 2px 4px rgba(0,0,0,0.04);--shadow-hover:0 8px 24px rgba(0,0,0,0.08),0 4px 8px rgba(0,0,0,0.04)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.6;-webkit-font-smoothing:antialiased}
+.page{max-width:820px;margin:0 auto;padding:32px 20px 60px}
+
+.header{text-align:center;padding:48px 24px 40px;margin-bottom:32px;position:relative}
+.header::after{content:'';display:block;width:60px;height:3px;background:var(--accent);margin:24px auto 0;border-radius:2px}
+.header-badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent-dark);background:var(--accent-soft);padding:6px 16px;border-radius:20px;margin-bottom:16px}
+.header h1{font-family:'Playfair Display',serif;font-size:clamp(28px,5vw,42px);font-weight:800;color:var(--text);line-height:1.15;margin-bottom:8px}
+.subtitle{font-size:15px;color:var(--text-soft);font-weight:500}
+
+.como-funciona{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;margin-bottom:28px;box-shadow:var(--shadow-sm)}
+.como-funciona h2{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;margin-bottom:12px;color:var(--text)}
+.como-funciona p{font-size:14px;color:var(--text-soft);margin-bottom:8px;line-height:1.7}
+.como-funciona p strong{color:var(--text)}
+
+.materiais{display:flex;flex-direction:column;gap:14px;margin-bottom:28px}
+.card{display:block;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow-sm);transition:all 0.3s;position:relative;overflow:hidden}
+.card:hover{box-shadow:var(--shadow-hover);border-color:var(--accent);transform:translateY(-2px)}
+.card-top{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.card-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.card-leitura .card-icon{background:var(--green-soft)}
+.card-resumo .card-icon{background:var(--rose-soft)}
+.card-quiz .card-icon{background:var(--purple-soft)}
+.card-simulado .card-icon{background:var(--blue-soft)}
+.card-title-area{flex:1}
+.card-title{font-weight:700;font-size:16px;color:var(--text);margin-bottom:2px}
+.card-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;padding:2px 8px;border-radius:6px}
+.card-leitura .card-label{color:var(--green);background:var(--green-soft)}
+.card-resumo .card-label{color:var(--rose);background:var(--rose-soft)}
+.card-quiz .card-label{color:var(--purple);background:var(--purple-soft)}
+.card-simulado .card-label{color:var(--blue);background:var(--blue-soft)}
+.card-desc{font-size:13px;color:var(--text-soft);line-height:1.6;margin-bottom:12px}
+.card-tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:11px;font-weight:600;color:var(--text-muted);background:var(--surface-alt);padding:4px 10px;border-radius:6px;border:1px solid var(--border)}
+.card-arrow{position:absolute;right:20px;top:50%;transform:translateY(-50%);font-size:18px;color:var(--text-muted);transition:all 0.3s}
+.card:hover .card-arrow{color:var(--accent);right:16px}
+
+.cronograma{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;margin-bottom:28px;box-shadow:var(--shadow-sm)}
+.cronograma h2{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;margin-bottom:16px}
+.dia-item{display:flex;align-items:flex-start;gap:14px;margin-bottom:14px}
+.dia-item:last-child{margin-bottom:0}
+.dia-marker{width:42px;height:42px;border-radius:50%;background:var(--accent-soft);color:var(--accent-dark);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.85em;flex-shrink:0;border:2px solid var(--accent)}
+.dia-content{flex:1}
+.dia-titulo{font-weight:700;color:var(--text);margin-bottom:4px;font-size:0.95em}
+.dia-desc{color:var(--text-soft);font-size:0.9em;line-height:1.55}
+.dia-desc strong{color:var(--text)}
+
+.dica-mae{background:var(--accent-soft);border:1px solid rgba(212,160,74,0.25);border-radius:var(--radius);padding:20px 24px;margin-bottom:28px;font-size:0.9em;color:var(--text-soft);line-height:1.6}
+.dica-mae strong{color:var(--accent-dark)}
+
+.rodape{text-align:center;padding:24px 0;border-top:1px solid var(--border);color:var(--text-muted);font-size:0.85em;font-style:italic}
+
+@media(max-width:600px){.page{padding:20px 16px 40px}.header{padding:32px 16px 28px}.header h1{font-size:1.7em}.card{padding:20px}.card-top{gap:12px}.card-icon{width:40px;height:40px;font-size:1.3em}.card-title{font-size:1.05em}.cronograma{padding:20px}.dia-item{gap:12px}.dia-marker{width:38px;height:38px;font-size:0.8em}}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="header">
+  <div class="header-badge">Português · 7º Ano</div>
+  <h1>Frase, Período, Sujeito e Predicado</h1>
+  <div class="subtitle">Capítulos 5 & 6 · Kit de Estudos</div>
+</div>
+
+<div class="como-funciona">
+  <h2>Como usar este kit</h2>
+  <p>São <strong>4 materiais interativos</strong> que cobrem todo o conteúdo da prova: frase e período, hífen com "pre-", uso de "mal" e "mau", e sujeito e predicado.</p>
+  <p>Siga a ordem indicada no cronograma abaixo — cada material prepara para o próximo.</p>
+  <p>Todos os materiais <strong>salvam o progresso automaticamente</strong>. Pode fechar e voltar depois.</p>
+</div>
+
+<div class="materiais">
+
+  <a href="leitura_guiada_interativa.html" class="card card-leitura">
+    <div class="card-top">
+      <div class="card-icon">📖</div>
+      <div class="card-title-area">
+        <div class="card-title">Leitura Guiada Interativa</div>
+        <span class="card-label">Comece aqui</span>
+      </div>
+    </div>
+    <div class="card-desc">Leitura completa em 9 blocos progressivos com reforço especial de sujeito e predicado nos 3 primeiros blocos. Responda as perguntas, confira a resposta modelo e faça sua autoavaliação.</div>
+    <div class="card-tags">
+      <span class="tag">40–60 min</span>
+      <span class="tag">9 blocos</span>
+      <span class="tag">27 perguntas</span>
+      <span class="tag">Progressivo</span>
+    </div>
+    <span class="card-arrow">→</span>
+  </a>
+
+  <a href="resumo_interativo.html" class="card card-resumo">
+    <div class="card-top">
+      <div class="card-icon">📱</div>
+      <div class="card-title-area">
+        <div class="card-title">GramáticaGram (Resumo Interativo)</div>
+        <span class="card-label">Revisão rápida</span>
+      </div>
+    </div>
+    <div class="card-desc">Resumo visual em formato de rede social com posts, dicas de prova, pegadinhas e glossário. Navegação por stories e feed — revise tudo rapidamente.</div>
+    <div class="card-tags">
+      <span class="tag">15–20 min</span>
+      <span class="tag">8 seções</span>
+      <span class="tag">Dicas de prova</span>
+      <span class="tag">Glossário</span>
+    </div>
+    <span class="card-arrow">→</span>
+  </a>
+
+  <a href="quiz_interativo.html" class="card card-quiz">
+    <div class="card-top">
+      <div class="card-icon">📝</div>
+      <div class="card-title-area">
+        <div class="card-title">Quiz Interativo</div>
+        <span class="card-label">Teste rápido</span>
+      </div>
+    </div>
+    <div class="card-desc">12 questões de múltipla escolha cobrindo todos os temas. Gabarito comentado com explicação de cada alternativa — correta e incorretas.</div>
+    <div class="card-tags">
+      <span class="tag">15–20 min</span>
+      <span class="tag">12 questões</span>
+      <span class="tag">Código de liberação</span>
+    </div>
+    <span class="card-arrow">→</span>
+  </a>
+
+  <a href="simulado_interativo.html" class="card card-simulado">
+    <div class="card-top">
+      <div class="card-icon">🏆</div>
+      <div class="card-title-area">
+        <div class="card-title">Simulado Interativo</div>
+        <span class="card-label">Prova final</span>
+      </div>
+    </div>
+    <div class="card-desc">20 questões originais no formato da prova real. Cobrindo frase, período, hífen, mal/mau, sujeito e predicado. Gabarito completo após código de liberação.</div>
+    <div class="card-tags">
+      <span class="tag">30–45 min</span>
+      <span class="tag">20 questões</span>
+      <span class="tag">Código de liberação</span>
+    </div>
+    <span class="card-arrow">→</span>
+  </a>
+
+</div>
+
+<div class="cronograma">
+  <h2>Cronograma sugerido</h2>
+  <div class="dia-item">
+    <div class="dia-marker">D1</div>
+    <div class="dia-content">
+      <div class="dia-titulo">Aprender e Fixar · ~1h a 1h30</div>
+      <div class="dia-desc">Comece pela <strong>Leitura Guiada</strong> percorrendo os 9 blocos na ordem (os 3 primeiros são reforço de sujeito e predicado). Depois passe o olho no <strong>GramáticaGram</strong> para fixar as regras e macetes.</div>
+    </div>
+  </div>
+  <div class="dia-item">
+    <div class="dia-marker">D2</div>
+    <div class="dia-content">
+      <div class="dia-titulo">Revisar e Testar · ~1h</div>
+      <div class="dia-desc">Releia o <strong>Resumo</strong> com atenção. Faça o <strong>Quiz</strong> (12 questões) para ver onde ainda erra. Depois faça o <strong>Simulado</strong> (20 questões) sem consultar nada.</div>
+    </div>
+  </div>
+  <div class="dia-item">
+    <div class="dia-marker">🎯</div>
+    <div class="dia-content">
+      <div class="dia-titulo">Manhã da prova · 5–10 min</div>
+      <div class="dia-desc">Olhada rápida nas <strong>Dicas de Prova</strong> e <strong>Pegadinhas</strong> do GramáticaGram. Não estude conteúdo novo — confie no que já estudou.</div>
+    </div>
+  </div>
+</div>
+
+<div class="dica-mae">
+  <strong>📌 Para a mãe:</strong> O quiz e o simulado têm código de liberação — a criança precisa mostrar o código para você digitar e liberar o gabarito. É a garantia de que ela respondeu tudo antes de ver as respostas. O código aparece na tela depois que ela envia as respostas.
+</div>
+
+<div class="rodape">Kit de Estudos · Feito com carinho para o 7º ano 💜</div>
+
+</div>
+</body>
+</html>

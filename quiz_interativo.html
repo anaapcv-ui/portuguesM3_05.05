@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📝 Quiz Interativo — Português Caps. 5 & 6</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #fafafa;
+  --card: #ffffff;
+  --borda: #e0e0e0;
+  --texto: #263238;
+  --texto2: #546e7a;
+  --verde: #2e7d32;
+  --verde-bg: #e8f5e9;
+  --vermelho: #c62828;
+  --vermelho-bg: #ffebee;
+  --rosa: #ad1457;
+  --rosa-bg: #fce4ec;
+  --lilac: #7b1fa2;
+  --lilac-bg: #f3e5f5;
+  --azul: #1565c0;
+  --azul-bg: #e3f2fd;
+  --cinza: #78909c;
+  --cinza-bg: #eceff1;
+  --sombra: 0 2px 12px rgba(0,0,0,0.08);
+  --raio: 14px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); font-family: 'Quicksand', sans-serif; color: var(--texto); min-height: 100vh; }
+
+.header {
+  background: linear-gradient(135deg, #e91e90 0%, #9c27b0 100%);
+  color: #fff; padding: 22px 20px; text-align: center;
+}
+.header::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, #f8bbd0, #e91e90, #f8bbd0); }
+.header { position: relative; }
+.header h1 { font-family: 'Nunito', sans-serif; font-size: clamp(20px, 5vw, 30px); font-weight: 900; margin-bottom: 4px; }
+.header p { font-size: 13px; opacity: 0.85; }
+
+/* Save panel */
+.save-panel { background: var(--card); border-bottom: 1px solid var(--borda); padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 12px; color: var(--cinza); }
+.save-btns { display: flex; gap: 6px; }
+.save-btn { background: var(--cinza-bg); border: 1px solid var(--borda); border-radius: 8px; padding: 5px 10px; font-size: 11px; font-weight: 600; cursor: pointer; font-family: 'Quicksand', sans-serif; color: var(--texto2); transition: all 0.2s; }
+.save-btn:hover { background: var(--verde-bg); color: var(--verde); }
+.save-btn.danger:hover { background: var(--vermelho-bg); color: var(--vermelho); }
+
+/* Progress */
+.progress-container { background: var(--card); border-bottom: 1px solid var(--borda); padding: 12px 20px; position: sticky; top: 0; z-index: 100; box-shadow: var(--sombra); }
+.progress-info { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 13px; font-weight: 700; color: var(--texto2); }
+.progress-bar { height: 8px; background: var(--cinza-bg); border-radius: 4px; overflow: hidden; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, #e91e90, #9c27b0); border-radius: 4px; transition: width 0.4s; width: 0%; }
+
+.content { max-width: 700px; margin: 0 auto; padding: 16px 12px 100px; }
+
+/* Question card */
+.q-card { background: var(--card); border: 1px solid var(--borda); border-radius: var(--raio); padding: 18px; margin-bottom: 12px; box-shadow: var(--sombra); transition: border-color 0.3s; }
+.q-card.respondida { border-color: var(--rosa); }
+.q-card.bloqueada { pointer-events: none; opacity: 0.95; }
+.q-num { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--rosa-bg); color: var(--rosa); font-weight: 800; font-size: 13px; margin-bottom: 8px; }
+.q-texto { font-weight: 700; font-size: 15px; line-height: 1.6; margin-bottom: 12px; }
+
+/* Options */
+.opt { display: flex; align-items: flex-start; gap: 10px; padding: 10px 14px; border: 2px solid var(--borda); border-radius: 10px; margin-bottom: 8px; cursor: pointer; transition: all 0.2s; font-size: 14px; line-height: 1.5; }
+.opt:hover { border-color: var(--rosa); background: var(--rosa-bg); }
+.opt.selecionada { border-color: var(--rosa); background: var(--rosa-bg); }
+.opt.correta { border-color: var(--verde); background: var(--verde-bg); }
+.opt.errada { border-color: var(--vermelho); background: var(--vermelho-bg); }
+.opt.resposta-certa { border-color: var(--verde); background: var(--verde-bg); }
+.opt-letra { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: var(--cinza-bg); font-weight: 800; font-size: 12px; color: var(--texto2); flex-shrink: 0; }
+.opt.selecionada .opt-letra { background: var(--rosa); color: #fff; }
+.opt.correta .opt-letra { background: var(--verde); color: #fff; }
+.opt.errada .opt-letra { background: var(--vermelho); color: #fff; }
+.opt.resposta-certa .opt-letra { background: var(--verde); color: #fff; }
+
+/* Feedback */
+.feedback { display: none; margin-top: 10px; padding: 12px 14px; border-radius: 10px; font-size: 13px; line-height: 1.6; }
+.feedback.acertou { background: var(--verde-bg); border: 1px solid #a5d6a7; color: #1b5e20; }
+.feedback.errou { background: var(--vermelho-bg); border: 1px solid #ef9a9a; color: #b71c1c; }
+.feedback-titulo { font-weight: 800; font-size: 14px; margin-bottom: 6px; }
+.feedback-erradas { margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(0,0,0,0.1); }
+.feedback-erradas p { margin-bottom: 4px; }
+
+/* Bottom bar */
+.bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; background: var(--card); border-top: 1px solid var(--borda); padding: 12px 16px; z-index: 100; text-align: center; box-shadow: 0 -2px 10px rgba(0,0,0,0.05); }
+.btn-enviar { width: 100%; max-width: 400px; padding: 12px; border: none; border-radius: 10px; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 15px; cursor: pointer; transition: all 0.3s; background: var(--cinza-bg); color: var(--cinza); }
+.btn-enviar.ativo { background: linear-gradient(135deg, #e91e90, #9c27b0); color: #fff; }
+.btn-enviar.ativo:hover { filter: brightness(1.1); }
+.btn-enviar:disabled { cursor: not-allowed; }
+
+/* Resultado overlay */
+.resultado-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 200; justify-content: center; align-items: center; padding: 20px; }
+.resultado-overlay.visivel { display: flex; }
+.resultado-card { background: var(--card); border-radius: 20px; padding: 30px 24px; text-align: center; max-width: 400px; width: 100%; box-shadow: 0 10px 40px rgba(0,0,0,0.2); }
+.res-emoji { font-size: 50px; margin-bottom: 10px; }
+.res-titulo { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 22px; margin-bottom: 6px; }
+.res-nota { font-size: 32px; font-weight: 900; color: var(--rosa); margin-bottom: 8px; }
+.res-msg { font-size: 14px; color: var(--texto2); margin-bottom: 16px; line-height: 1.5; }
+.res-codigo { display: inline-block; background: var(--rosa-bg); border: 2px dashed var(--rosa); color: var(--rosa); font-family: monospace; font-size: 20px; font-weight: 900; padding: 8px 20px; border-radius: 10px; letter-spacing: 2px; margin-bottom: 16px; }
+.res-btn { padding: 10px 24px; background: var(--rosa); color: #fff; border: none; border-radius: 10px; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 14px; cursor: pointer; }
+
+/* Barra resultado fixa */
+.resultado-barra { display: none; position: sticky; top: 0; z-index: 100; background: linear-gradient(135deg, #e91e90, #9c27b0); color: #fff; padding: 10px 16px; text-align: center; font-size: 13px; font-weight: 700; }
+.resultado-barra.visivel { display: flex; justify-content: center; align-items: center; gap: 16px; flex-wrap: wrap; }
+.rb-status { padding: 3px 10px; border-radius: 8px; font-size: 11px; }
+.rb-status.bloqueado { background: rgba(255,255,255,0.2); }
+.rb-status.liberado { background: var(--verde); }
+
+/* Trava mensagem */
+.trava-msg { display: none; background: var(--rosa-bg); border: 2px solid var(--rosa); border-radius: var(--raio); padding: 20px; text-align: center; margin-bottom: 16px; font-size: 14px; line-height: 1.7; color: var(--texto); }
+.trava-msg.visivel { display: block; animation: surgir 0.4s ease; }
+@keyframes surgir { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+
+@media (max-width: 480px) { .q-card { padding: 14px; } }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>📝 Quiz Interativo</h1>
+  <p>Português · Caps. 5 & 6 · 12 questões</p>
+</div>
+
+<div class="save-panel">
+  <div><span>💾</span> <span id="saveStatus">Nenhum progresso salvo</span></div>
+  <div class="save-btns">
+    <button class="save-btn" onclick="exportar()">📥 Exportar</button>
+    <button class="save-btn" onclick="document.getElementById('impFile').click()">📤 Importar</button>
+    <input type="file" id="impFile" accept=".json" style="display:none" onchange="importar(event)">
+    <button class="save-btn danger" onclick="zerar()">🗑️ Zerar</button>
+  </div>
+</div>
+
+<div class="progress-container" id="progBar">
+  <div class="progress-info"><span id="progTexto">0 de 12 respondidas</span><span id="progPct">0%</span></div>
+  <div class="progress-bar"><div class="progress-fill" id="progFill"></div></div>
+</div>
+
+<div class="resultado-barra" id="resultadoBarra">
+  <span id="rbNota"></span>
+  <span>Código: <strong id="rbCodigo"></strong></span>
+  <span class="rb-status bloqueado" id="rbStatus">🔒 Gabarito bloqueado</span>
+</div>
+
+<div class="content" id="quizArea"></div>
+
+<div class="bottom-bar" id="bottomBar">
+  <button class="btn-enviar" id="btnEnviar" disabled onclick="enviar()">Responda todas para enviar</button>
+</div>
+
+<div class="resultado-overlay" id="resultadoOverlay">
+  <div class="resultado-card">
+    <div class="res-emoji" id="resEmoji"></div>
+    <div class="res-titulo" id="resTitulo"></div>
+    <div class="res-nota" id="resNota"></div>
+    <div class="res-msg" id="resMsg"></div>
+    <div>Código de liberação:</div>
+    <div class="res-codigo" id="resCodigo"></div>
+    <div style="font-size:12px;color:var(--texto2);margin-bottom:14px;">Mostre este código para um adulto liberar o gabarito.</div>
+    <button class="res-btn" onclick="fecharResultado()">Continuar</button>
+  </div>
+</div>
+
+<script>
+const SK = 'quiz_portugues_5_6';
+const LETRAS = ['A','B','C','D'];
+
+const QUIZ = [
+  {
+    q: "A frase 'Que incrível!' é classificada como:",
+    opts: ["Frase verbal, porque expressa emoção","Frase nominal, porque não contém verbo","Oração, porque tem sentido completo","Período composto, porque tem exclamação"],
+    correta: 1,
+    explicacao: "'Que incrível!' não possui verbo, portanto é uma frase nominal. Ter sentido completo faz dela uma frase, mas sem verbo não é oração.",
+    erradas: {0:"Expressar emoção não torna a frase verbal — é verbal apenas se tiver verbo.",2:"Oração exige verbo obrigatoriamente. 'Que incrível!' não tem verbo.",3:"Período composto exige dois ou mais verbos. Aqui não há nenhum verbo."}
+  },
+  {
+    q: "Em 'Adorei o filme e recomendei a todos', o período é:",
+    opts: ["Simples, porque é uma frase só","Composto, porque possui dois verbos independentes","Simples, porque os dois verbos formam uma locução","Composto, porque tem a conjunção 'e'"],
+    correta: 1,
+    explicacao: "Há dois verbos independentes: 'adorei' e 'recomendei'. Cada um forma uma oração, resultando em período composto.",
+    erradas: {0:"Ser uma frase só não determina se é simples — o que conta é o número de verbos.",2:"'Adorei' e 'recomendei' são verbos independentes, NÃO formam locução verbal.",3:"A conjunção 'e' conecta as orações, mas a causa do período composto são os dois verbos, não a conjunção em si."}
+  },
+  {
+    q: "'Ela vai fazer pipoca.' é período simples ou composto?",
+    opts: ["Composto, porque tem dois verbos: 'vai' e 'fazer'","Simples, porque 'vai fazer' é uma locução verbal (= fará)","Composto, porque tem sujeito e predicado","Simples, porque a frase é curta"],
+    correta: 1,
+    explicacao: "'Vai fazer' é locução verbal — pode ser substituída por 'fará'. Locução verbal = 1 verbo = período simples.",
+    erradas: {0:"Embora haja duas formas verbais, elas funcionam como uma só ação (locução). Conta como 1 verbo.",2:"Toda oração tem sujeito e predicado — isso não define se é simples ou composto.",3:"O tamanho da frase não define nada. Frases curtas podem ser compostas e longas podem ser simples."}
+  },
+  {
+    q: "As reticências são usadas para:",
+    opts: ["Encerrar uma declaração","Expressar um sentimento forte","Fazer uma pergunta","Expressar uma ideia inacabada"],
+    correta: 3,
+    explicacao: "As reticências (...) indicam uma ideia inacabada, suspensa ou deixada no ar. Ex: 'Eu só quero uma boa série, sofá, pipoca...'",
+    erradas: {0:"Encerrar uma declaração é função do ponto-final.",1:"Expressar sentimento forte é função do ponto de exclamação.",2:"Fazer uma pergunta é função do ponto de interrogação."}
+  },
+  {
+    q: "A palavra 'pré-escola' leva hífen e acento porque:",
+    opts: ["Toda palavra com 'pre' leva hífen","O prefixo 'pré' é tônico — tem som forte e independente","'Escola' começa com vogal","É uma regra que precisa decorar, sem lógica"],
+    correta: 1,
+    explicacao: "O prefixo 'pré' em 'pré-escola' é tônico: pronunciado com som forte, aberto e independente. Por isso leva hífen e acento.",
+    erradas: {0:"Nem toda palavra com 'pre' leva hífen. 'Prever' e 'pressupor' não levam.",2:"A vogal inicial de 'escola' não é o motivo. A regra depende do som do prefixo (tônico ou átono).",3:"Há uma lógica clara: som forte = hífen + acento. Som fraco = junto, sem nada."}
+  },
+  {
+    q: "Qual das palavras abaixo está escrita CORRETAMENTE?",
+    opts: ["Pré-ver","Pre-escola","Pressupor","Pré-dizer"],
+    correta: 2,
+    explicacao: "'Pressupor' está correto: o prefixo 'pre' é átono (som fraco, grudado), então vai junto, sem hífen e sem acento.",
+    erradas: {0:"O correto é 'prever' (sem hífen, sem acento) — o 'pre' é átono.",1:"O correto é 'pré-escola' (com acento no 'pré') — o 'pré' é tônico.",3:"O correto é 'predizer' (sem hífen, sem acento) — o 'pre' é átono."}
+  },
+  {
+    q: "Complete: 'A menina reagiu muito ___ à notícia.'",
+    opts: ["mau — porque é o contrário de bom","mal — porque é o contrário de bem","mau — porque acompanha um substantivo","mal — porque é adjetivo"],
+    correta: 1,
+    explicacao: "'Mal' é a resposta correta. Troque por 'bem': 'A menina reagiu muito BEM à notícia' — faz sentido! Logo, é MAL (com L).",
+    erradas: {0:"'Mau' é contrário de 'bom', mas aqui precisamos do contrário de 'bem' (advérbio), que é 'mal'.",2:"'Mal' neste caso é advérbio, indicando COMO ela reagiu (mal = de forma ruim).",3:"'Mal' aqui é advérbio, não adjetivo. A resposta está certa, mas a justificativa está errada."}
+  },
+  {
+    q: "'Mal-humorado' se escreve com L porque:",
+    opts: ["É o contrário de 'bom-humorado'","É o contrário de 'bem-humorado'","'Mal' é sempre com L antes de hífen","É uma exceção à regra"],
+    correta: 1,
+    explicacao: "'Mal-humorado' é o contrário de 'bem-humorado'. Como cabe 'bem', usa-se 'mal' (com L).",
+    erradas: {0:"O contrário correto é 'bem-humorado', não 'bom-humorado'. 'Bom' pediria 'mau'.",2:"Não existe essa regra. O que determina é sempre o teste: cabe 'bem'? → mal. Cabe 'bom'? → mau.",3:"Não é exceção. Segue a regra normalmente: contrário de 'bem' = 'mal'."}
+  },
+  {
+    q: "Na oração 'O filme agradou a todos', o sujeito é:",
+    opts: ["'a todos'","'agradou a todos'","'O filme'","'agradou'"],
+    correta: 2,
+    explicacao: "Pergunte ao verbo: O que agradou? → 'O filme'. O resto ('agradou a todos') é o predicado.",
+    erradas: {0:"'A todos' é complemento do verbo, não o sujeito.",1:"'Agradou a todos' é o predicado (o que se diz sobre o sujeito).",3:"'Agradou' é o verbo, que pertence ao predicado."}
+  },
+  {
+    q: "Em 'Saiu no meio do filme o aluno aborrecido', o sujeito é:",
+    opts: ["'no meio do filme'","'Saiu'","'o filme'","'o aluno aborrecido'"],
+    correta: 3,
+    explicacao: "Quem saiu? → 'O aluno aborrecido'. O sujeito está no FINAL da frase (ordem inversa). Cuidado para não confundir com 'o filme'.",
+    erradas: {0:"'No meio do filme' indica circunstância (onde/quando), não é o sujeito.",1:"'Saiu' é o verbo, pertence ao predicado.",2:"'O filme' faz parte da expressão 'no meio do filme' (circunstância). Quem saiu não foi o filme."}
+  },
+  {
+    q: "O predicado de uma oração SEMPRE contém:",
+    opts: ["Um adjetivo","Um sujeito oculto","Um verbo","Uma conjunção"],
+    correta: 2,
+    explicacao: "O predicado é tudo que se declara sobre o sujeito e SEMPRE contém o verbo da oração. Sem verbo, não há predicado.",
+    erradas: {0:"O predicado pode ou não ter adjetivo. O obrigatório é o verbo.",1:"Sujeito oculto é um tipo de sujeito, não pertence ao predicado.",3:"Conjunção liga orações ou palavras, mas não é obrigatória no predicado."}
+  },
+  {
+    q: "'Grandes são as oportunidades.' — Nesta frase, o sujeito é:",
+    opts: ["'Grandes'","'são as oportunidades'","'as oportunidades'","'são'"],
+    correta: 2,
+    explicacao: "O que é grande? → 'As oportunidades'. O sujeito está no final (ordem inversa). Na ordem direta: 'As oportunidades são grandes.'",
+    erradas: {0:"'Grandes' é predicativo (qualidade atribuída ao sujeito), não o sujeito.",1:"'São as oportunidades' mistura verbo + sujeito. O predicado é 'são grandes'.",3:"'São' é o verbo, pertence ao predicado."}
+  }
+];
+
+let respostas = new Array(QUIZ.length).fill(null);
+let enviado = false;
+let codigoLiberado = false;
+let codigoGerado = '';
+
+function salvar() {
+  const d = {respostas, enviado, codigoLiberado, codigoGerado, ts: new Date().toISOString()};
+  try { localStorage.setItem(SK, JSON.stringify(d)); document.getElementById('saveStatus').textContent = `Salvo às ${new Date().toLocaleTimeString('pt-BR')}`; } catch(e){}
+}
+function carregar() {
+  try { const r=localStorage.getItem(SK); if(!r) return false; const d=JSON.parse(r); respostas=d.respostas||new Array(QUIZ.length).fill(null); enviado=d.enviado||false; codigoLiberado=d.codigoLiberado||false; codigoGerado=d.codigoGerado||''; if(d.ts) document.getElementById('saveStatus').textContent=`Salvo às ${new Date(d.ts).toLocaleTimeString('pt-BR')}`; return true; } catch(e){return false;}
+}
+function exportar() { const d={respostas,enviado,codigoLiberado,codigoGerado,ts:new Date().toISOString()}; const b=new Blob([JSON.stringify(d,null,2)],{type:'application/json'}); const u=URL.createObjectURL(b); const a=document.createElement('a'); a.href=u; a.download='quiz_portugues_5_6.json'; a.click(); URL.revokeObjectURL(u); }
+function importar(e) { const f=e.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=function(ev){try{const d=JSON.parse(ev.target.result); respostas=d.respostas; enviado=d.enviado; codigoLiberado=d.codigoLiberado; codigoGerado=d.codigoGerado; salvar(); location.reload();}catch(err){alert('Arquivo inválido.');}}; r.readAsText(f); }
+function zerar() { if(!confirm('Apagar todo o progresso do quiz?')) return; localStorage.removeItem(SK); location.reload(); }
+
+function init() {
+  carregar();
+  const area = document.getElementById('quizArea');
+  let html = '';
+  QUIZ.forEach((q,i) => {
+    html += `<div class="q-card" id="qcard${i}">
+      <div class="q-num">${i+1}</div>
+      <div class="q-texto">${q.q}</div>
+      ${q.opts.map((o,j) => `<div class="opt" id="opt${i}_${j}" onclick="selecionar(${i},${j})">
+        <span class="opt-letra">${LETRAS[j]}</span><span>${o}</span>
+      </div>`).join('')}
+      <div class="feedback" id="fb${i}"></div>
+    </div>`;
+  });
+  area.innerHTML = html;
+
+  // Restaurar estado
+  if (enviado) {
+    respostas.forEach((r,i) => { if(r!==null) { document.getElementById(`opt${i}_${r}`).classList.add('selecionada'); document.getElementById(`qcard${i}`).classList.add('respondida'); }});
+    let ac=0; respostas.forEach((r,i)=>{if(r===QUIZ[i].correta) ac++;});
+    if(!codigoGerado){const l='ABCDEFGHJKLMNPQRSTUVWXYZ'; codigoGerado=`MED-${ac}-${l[Math.floor(Math.random()*l.length)]}${l[Math.floor(Math.random()*l.length)]}`;}
+    document.getElementById('rbNota').textContent=`📝 ${ac}/${QUIZ.length}`;
+    document.getElementById('rbCodigo').textContent=codigoGerado;
+    document.getElementById('resCodigo').textContent=codigoGerado;
+    document.getElementById('resultadoBarra').classList.add('visivel');
+    document.querySelector('.progress-container').style.display='none';
+    document.getElementById('bottomBar').style.display='none';
+    if(codigoLiberado) liberarGabarito();
+    else mostrarTrava();
+  } else {
+    respostas.forEach((r,i) => { if(r!==null) { document.getElementById(`opt${i}_${r}`).classList.add('selecionada'); document.getElementById(`qcard${i}`).classList.add('respondida'); }});
+    atualizarProgresso();
+  }
+}
+
+function selecionar(qi, oi) {
+  if(enviado) return;
+  // Limpar seleção anterior
+  QUIZ[qi].opts.forEach((_,j) => document.getElementById(`opt${qi}_${j}`).classList.remove('selecionada'));
+  document.getElementById(`opt${qi}_${oi}`).classList.add('selecionada');
+  document.getElementById(`qcard${qi}`).classList.add('respondida');
+  respostas[qi] = oi;
+  atualizarProgresso();
+  salvar();
+}
+
+function atualizarProgresso() {
+  const resp = respostas.filter(r => r !== null).length;
+  const pct = Math.round((resp / QUIZ.length) * 100);
+  document.getElementById('progTexto').textContent = `${resp} de ${QUIZ.length} respondidas`;
+  document.getElementById('progPct').textContent = `${pct}%`;
+  document.getElementById('progFill').style.width = `${pct}%`;
+  const btn = document.getElementById('btnEnviar');
+  if (resp === QUIZ.length) { btn.classList.add('ativo'); btn.disabled = false; btn.textContent = 'Enviar Respostas'; }
+  else { btn.classList.remove('ativo'); btn.disabled = true; btn.textContent = `Responda todas para enviar (${resp}/${QUIZ.length})`; }
+}
+
+function enviar() {
+  if (respostas.some(r => r === null)) return;
+  enviado = true;
+  let ac = 0; respostas.forEach((r,i) => { if(r===QUIZ[i].correta) ac++; });
+  const l='ABCDEFGHJKLMNPQRSTUVWXYZ';
+  codigoGerado = `MED-${ac}-${l[Math.floor(Math.random()*l.length)]}${l[Math.floor(Math.random()*l.length)]}`;
+  const pct=Math.round((ac/QUIZ.length)*100);
+  let emoji,titulo,msg;
+  if(pct>=80){emoji='🏆';titulo='Excelente!';msg='Você mandou muito bem!';}
+  else if(pct>=60){emoji='👏';titulo='Bom trabalho!';msg='Revise os pontos que errou!';}
+  else if(pct>=40){emoji='📚';titulo='Quase lá!';msg='Releia o resumo e tente de novo!';}
+  else{emoji='💪';titulo='Não desista!';msg='Estude pelo resumo interativo e volte!';}
+  document.getElementById('resEmoji').textContent=emoji;
+  document.getElementById('resTitulo').textContent=titulo;
+  document.getElementById('resNota').textContent=`${ac}/${QUIZ.length}`;
+  document.getElementById('resMsg').textContent=msg;
+  document.getElementById('resCodigo').textContent=codigoGerado;
+  document.getElementById('resultadoOverlay').classList.add('visivel');
+  document.getElementById('rbNota').textContent=`📝 ${ac}/${QUIZ.length}`;
+  document.getElementById('rbCodigo').textContent=codigoGerado;
+  document.getElementById('resultadoBarra').classList.add('visivel');
+  document.querySelector('.progress-container').style.display='none';
+  document.getElementById('bottomBar').style.display='none';
+  salvar();
+}
+
+function fecharResultado() {
+  document.getElementById('resultadoOverlay').classList.remove('visivel');
+  if(!codigoLiberado) mostrarTrava();
+}
+
+function mostrarTrava() {
+  const existing = document.getElementById('travaMsg');
+  if (existing) return;
+  const area = document.getElementById('quizArea');
+  area.insertAdjacentHTML('afterbegin', `<div class="trava-msg visivel" id="travaMsg">
+    🔒 <strong>Gabarito bloqueado.</strong><br>
+    Mostre o código de liberação para um adulto.<br>
+    Quando autorizar, digite o código abaixo:<br><br>
+    <input type="text" id="inputCodigo" placeholder="Digite o código" 
+      style="padding:10px 14px;border:2px solid var(--borda);border-radius:8px;font-size:16px;text-align:center;width:200px;font-family:monospace;text-transform:uppercase;">
+    <br><br>
+    <button onclick="verificarCodigo()" style="padding:10px 24px;background:var(--rosa);color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Quicksand',sans-serif;">
+      Liberar Gabarito
+    </button>
+    <div id="codigoErro" style="color:var(--vermelho);font-size:12px;margin-top:8px;display:none;">Código incorreto.</div>
+  </div>`);
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function verificarCodigo() {
+  const input = document.getElementById('inputCodigo').value.trim().toUpperCase();
+  if (input === codigoGerado) { codigoLiberado = true; document.getElementById('travaMsg').style.display='none'; liberarGabarito(); salvar(); }
+  else { document.getElementById('codigoErro').style.display='block'; }
+}
+
+function liberarGabarito() {
+  const rb = document.getElementById('rbStatus');
+  rb.textContent = '✅ Gabarito liberado';
+  rb.classList.remove('bloqueado');
+  rb.classList.add('liberado');
+
+  QUIZ.forEach((q,i) => {
+    document.getElementById(`qcard${i}`).classList.add('bloqueada');
+    q.opts.forEach((_,j) => {
+      const opt = document.getElementById(`opt${i}_${j}`);
+      if(j===q.correta) opt.classList.add('resposta-certa');
+      if(j===respostas[i] && j===q.correta) opt.classList.add('correta');
+      if(j===respostas[i] && j!==q.correta) opt.classList.add('errada');
+    });
+    const fb = document.getElementById(`fb${i}`);
+    fb.style.display = 'block';
+    if(respostas[i]===q.correta) {
+      fb.className='feedback acertou';
+      fb.innerHTML=`<div class="feedback-titulo">✅ Você acertou!</div><div>${q.explicacao}</div>`;
+    } else {
+      let eh='';
+      for(const [idx,motivo] of Object.entries(q.erradas)) eh+=`<p style="color:#888"><strong>${LETRAS[idx]})</strong> ${motivo}</p>`;
+      fb.className='feedback errou';
+      fb.innerHTML=`<div class="feedback-titulo">❌ Resposta incorreta</div>
+        <div><strong style="color:var(--verde)">Correta: ${LETRAS[q.correta]})</strong> ${q.explicacao}</div>
+        <div class="feedback-erradas"><strong>Por que as outras estão erradas:</strong>${eh}</div>`;
+    }
+  });
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+init();
+</script>
+</body>
+</html>

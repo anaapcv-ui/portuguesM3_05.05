@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📱 GramáticaGram — Português Caps. 5 & 6 | 7º ano</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap');
+
+:root {
+  --pink: #e91e90;
+  --pink-light: #f8bbd0;
+  --pink-soft: #fce4ec;
+  --lilac: #9c27b0;
+  --lilac-light: #e1bee7;
+  --lilac-soft: #f3e5f5;
+  --blue: #5c6bc0;
+  --blue-soft: #e8eaf6;
+  --coral: #ff6b6b;
+  --mint: #26a69a;
+  --mint-soft: #e0f2f1;
+  --amber: #ffb300;
+  --amber-soft: #fff8e1;
+  --bg: #fafafa;
+  --card: #ffffff;
+  --text: #263238;
+  --text-soft: #607d8b;
+  --text-muted: #90a4ae;
+  --border: #eceff1;
+  --shadow: 0 2px 12px rgba(0,0,0,0.08);
+  --shadow-hover: 0 6px 24px rgba(233,30,144,0.15);
+  --radius: 16px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Quicksand', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* ─── HEADER (estilo app) ─── */
+.app-header {
+  background: linear-gradient(135deg, var(--pink) 0%, var(--lilac) 100%);
+  padding: 28px 20px 20px;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 4px 20px rgba(233,30,144,0.3);
+}
+.app-logo {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 900;
+  font-size: clamp(24px, 6vw, 38px);
+  color: #fff;
+  letter-spacing: -1px;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+.app-logo span { font-weight: 400; opacity: 0.85; }
+.app-sub {
+  color: rgba(255,255,255,0.85);
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 4px;
+  letter-spacing: 0.5px;
+}
+
+/* ─── STORIES BAR ─── */
+.stories-bar {
+  background: var(--card);
+  padding: 16px 12px;
+  overflow-x: auto;
+  display: flex;
+  gap: 14px;
+  border-bottom: 1px solid var(--border);
+  scrollbar-width: none;
+}
+.stories-bar::-webkit-scrollbar { display: none; }
+.story {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.2s;
+}
+.story:hover { transform: scale(1.08); }
+.story-ring {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--pink), var(--amber), var(--lilac));
+  padding: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.story-ring.viewed {
+  background: var(--border);
+}
+.story-avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+}
+.story-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-soft);
+  max-width: 70px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ─── CONTAINER ─── */
+.feed { max-width: 540px; margin: 0 auto; padding: 12px 0 80px; }
+
+/* ─── POST CARD ─── */
+.post {
+  background: var(--card);
+  border-radius: var(--radius);
+  margin: 14px 10px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  transition: box-shadow 0.3s;
+}
+.post:hover { box-shadow: var(--shadow-hover); }
+
+.post-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+}
+.post-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+.post-avatar.pink { background: var(--pink-soft); }
+.post-avatar.lilac { background: var(--lilac-soft); }
+.post-avatar.blue { background: var(--blue-soft); }
+.post-avatar.mint { background: var(--mint-soft); }
+.post-avatar.amber { background: var(--amber-soft); }
+
+.post-user {
+  flex: 1;
+}
+.post-username {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--text);
+}
+.post-tag {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+.post-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 10px;
+  color: #fff;
+}
+.post-badge.pink { background: var(--pink); }
+.post-badge.lilac { background: var(--lilac); }
+.post-badge.blue { background: var(--blue); }
+.post-badge.mint { background: var(--mint); }
+.post-badge.amber { background: linear-gradient(135deg, var(--amber), #ff8f00); }
+.post-badge.coral { background: var(--coral); }
+
+/* Content area */
+.post-content {
+  padding: 0 16px 14px;
+}
+.post-content h3 {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 18px;
+  color: var(--text);
+  margin-bottom: 10px;
+  line-height: 1.3;
+}
+
+/* Regra box */
+.regra-box {
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin: 10px 0;
+  font-size: 15px;
+  line-height: 1.7;
+}
+.regra-box.pink { background: var(--pink-soft); border-left: 4px solid var(--pink); }
+.regra-box.lilac { background: var(--lilac-soft); border-left: 4px solid var(--lilac); }
+.regra-box.blue { background: var(--blue-soft); border-left: 4px solid var(--blue); }
+.regra-box.mint { background: var(--mint-soft); border-left: 4px solid var(--mint); }
+.regra-box.amber { background: var(--amber-soft); border-left: 4px solid var(--amber); }
+
+.regra-box strong { color: var(--text); }
+.regra-box .destaque {
+  display: inline-block;
+  background: rgba(233,30,144,0.15);
+  color: var(--pink);
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+/* Exemplo card */
+.exemplo {
+  background: #f5f5f5;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin: 8px 0;
+  font-size: 14px;
+  position: relative;
+}
+.exemplo::before {
+  content: '💬';
+  position: absolute;
+  top: -8px;
+  right: 10px;
+  font-size: 18px;
+}
+.exemplo .frase {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+.exemplo .analise {
+  color: var(--text-soft);
+  font-size: 13px;
+}
+.exemplo .suj { color: var(--pink); font-weight: 700; }
+.exemplo .pred { color: var(--blue); font-weight: 700; }
+.exemplo .verbo { color: var(--lilac); font-weight: 700; }
+
+/* Comparação lado a lado */
+.compare-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 10px 0;
+}
+.compare-card {
+  border-radius: 12px;
+  padding: 14px;
+  text-align: center;
+}
+.compare-card h4 {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 20px;
+  margin-bottom: 6px;
+}
+.compare-card p {
+  font-size: 13px;
+  line-height: 1.5;
+}
+.compare-card.left {
+  background: var(--pink-soft);
+  border: 2px solid var(--pink-light);
+}
+.compare-card.left h4 { color: var(--pink); }
+.compare-card.right {
+  background: var(--lilac-soft);
+  border: 2px solid var(--lilac-light);
+}
+.compare-card.right h4 { color: var(--lilac); }
+.compare-card.mint-c {
+  background: var(--mint-soft);
+  border: 2px solid #b2dfdb;
+}
+.compare-card.mint-c h4 { color: var(--mint); }
+.compare-card.amber-c {
+  background: var(--amber-soft);
+  border: 2px solid #ffe082;
+}
+.compare-card.amber-c h4 { color: #f57f17; }
+
+/* Tabela simples */
+.tabela-simples {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0;
+  font-size: 14px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.tabela-simples th {
+  background: linear-gradient(135deg, var(--pink), var(--lilac));
+  color: #fff;
+  padding: 10px 12px;
+  text-align: left;
+  font-weight: 700;
+}
+.tabela-simples td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+}
+.tabela-simples tr:nth-child(even) td { background: #fafafa; }
+.tabela-simples tr:last-child td { border-bottom: none; }
+
+/* Like bar */
+.post-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--border);
+}
+.action-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: none;
+  border: none;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-soft);
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 8px;
+  transition: all 0.2s;
+}
+.action-btn:hover { background: var(--pink-soft); color: var(--pink); }
+.action-btn.liked { color: var(--pink); }
+.action-btn .icon { font-size: 18px; }
+
+/* Comment section */
+.post-comments {
+  padding: 0 16px 14px;
+}
+.comment {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+.comment-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--pink-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+.comment-text {
+  font-size: 13px;
+  color: var(--text-soft);
+  line-height: 1.5;
+}
+.comment-text b { color: var(--text); font-weight: 700; }
+
+/* ─── DICA DE PROVA (post-it) ─── */
+.dica-prova {
+  background: #fff9c4;
+  border: 1px solid #fff176;
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin: 10px 0;
+  position: relative;
+  box-shadow: 2px 2px 8px rgba(255,241,118,0.5);
+  transform: rotate(-0.5deg);
+}
+.dica-prova::before {
+  content: '📌';
+  position: absolute;
+  top: -10px;
+  left: 14px;
+  font-size: 20px;
+}
+.dica-prova h4 {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 14px;
+  color: #f57f17;
+  margin-bottom: 6px;
+}
+.dica-prova p {
+  font-size: 14px;
+  color: #5d4037;
+  line-height: 1.6;
+}
+
+/* ─── PEGADINHA (alerta) ─── */
+.pegadinha {
+  background: linear-gradient(135deg, #ffebee, #fce4ec);
+  border: 2px solid var(--coral);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin: 10px 0;
+  position: relative;
+}
+.pegadinha::before {
+  content: '⚠️';
+  position: absolute;
+  top: -10px;
+  right: 14px;
+  font-size: 20px;
+}
+.pegadinha h4 {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 14px;
+  color: var(--coral);
+  margin-bottom: 6px;
+}
+.pegadinha p {
+  font-size: 14px;
+  color: #b71c1c;
+  line-height: 1.6;
+}
+
+/* ─── GLOSSÁRIO ─── */
+.glossario-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.glossario-item:last-child { border-bottom: none; }
+.glossario-termo {
+  background: linear-gradient(135deg, var(--pink), var(--lilac));
+  color: #fff;
+  font-weight: 700;
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.glossario-def {
+  font-size: 14px;
+  color: var(--text-soft);
+  line-height: 1.5;
+}
+
+/* ─── NAVEGAÇÃO INFERIOR ─── */
+.nav-bottom {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--card);
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  padding: 6px 0;
+  z-index: 100;
+  box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+}
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 14px;
+  cursor: pointer;
+  text-decoration: none;
+  color: var(--text-muted);
+  font-size: 10px;
+  font-weight: 600;
+  transition: color 0.2s;
+  border: none;
+  background: none;
+  font-family: 'Quicksand', sans-serif;
+}
+.nav-item:hover, .nav-item.active { color: var(--pink); }
+.nav-item .nav-icon { font-size: 22px; }
+
+/* ─── SCROLL TARGET ─── */
+.section-anchor { scroll-margin-top: 80px; }
+
+/* ─── FLIP CARD ─── */
+.flip-container {
+  perspective: 1000px;
+  cursor: pointer;
+  margin: 8px 0;
+}
+.flip-card {
+  position: relative;
+  width: 100%;
+  min-height: 100px;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+}
+.flip-container.flipped .flip-card { transform: rotateY(180deg); }
+.flip-front, .flip-back {
+  position: absolute;
+  width: 100%;
+  backface-visibility: hidden;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.flip-front {
+  background: linear-gradient(135deg, var(--pink-soft), var(--lilac-soft));
+  border: 2px solid var(--pink-light);
+  text-align: center;
+}
+.flip-front h4 {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 16px;
+  color: var(--pink);
+  margin-bottom: 4px;
+}
+.flip-front p { font-size: 12px; color: var(--text-muted); }
+.flip-back {
+  background: linear-gradient(135deg, var(--lilac-soft), var(--blue-soft));
+  border: 2px solid var(--lilac-light);
+  transform: rotateY(180deg);
+}
+.flip-back p { font-size: 14px; color: var(--text); line-height: 1.6; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 480px) {
+  .compare-grid { grid-template-columns: 1fr; }
+  .post { margin: 10px 6px; }
+  .app-logo { font-size: 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════ HEADER ════════════ -->
+<header class="app-header">
+  <div class="app-logo">Gramática<span>Gram</span> 📱</div>
+  <div class="app-sub">Português · Caps. 5 & 6 · 7º ano</div>
+</header>
+
+<!-- ════════════ STORIES ════════════ -->
+<div class="stories-bar">
+  <a class="story" href="#frase-periodo"><div class="story-ring"><div class="story-avatar">📝</div></div><div class="story-label">Frase</div></a>
+  <a class="story" href="#periodo"><div class="story-ring"><div class="story-avatar">🔗</div></div><div class="story-label">Período</div></a>
+  <a class="story" href="#hifen-pre"><div class="story-ring"><div class="story-avatar">➖</div></div><div class="story-label">Hífen pre-</div></a>
+  <a class="story" href="#mal-mau"><div class="story-ring"><div class="story-avatar">🔄</div></div><div class="story-label">Mal × Mau</div></a>
+  <a class="story" href="#sujeito-predicado"><div class="story-ring"><div class="story-avatar">🎯</div></div><div class="story-label">Suj. & Pred.</div></a>
+  <a class="story" href="#dicas"><div class="story-ring"><div class="story-avatar">💡</div></div><div class="story-label">Dicas</div></a>
+  <a class="story" href="#pegadinhas"><div class="story-ring"><div class="story-avatar">⚠️</div></div><div class="story-label">Pegadinhas</div></a>
+  <a class="story" href="#glossario"><div class="story-ring"><div class="story-avatar">📖</div></div><div class="story-label">Glossário</div></a>
+</div>
+
+<!-- ════════════ FEED ════════════ -->
+<div class="feed">
+
+<!-- ══════ POST 1: FRASE ══════ -->
+<div class="post section-anchor" id="frase-periodo">
+  <div class="post-header">
+    <div class="post-avatar pink">📝</div>
+    <div class="post-user">
+      <div class="post-username">@frase.oficial</div>
+      <div class="post-tag">Cap. 5 — Frase e Período</div>
+    </div>
+    <span class="post-badge pink">CONCEITO</span>
+  </div>
+  <div class="post-content">
+    <h3>O que é uma FRASE?</h3>
+    <div class="regra-box pink">
+      <strong>Frase</strong> é todo enunciado que tem <span class="destaque">sentido completo</span> numa situação de comunicação. Pode ter uma ou várias palavras.<br><br>
+      Mesmo UMA palavra pode ser frase se fizer sentido no contexto!
+    </div>
+    <div class="exemplo">
+      <div class="frase">"Fogo!" → frase (faz sentido, avisa de perigo)</div>
+      <div class="analise">Mesmo sem verbo, tem sentido completo no contexto.</div>
+    </div>
+    <div class="exemplo">
+      <div class="frase">"O seriado novo é bom." → frase (declaração com sentido)</div>
+    </div>
+
+    <h3 style="margin-top:14px;">Frase Nominal × Frase Verbal</h3>
+    <div class="compare-grid">
+      <div class="compare-card left">
+        <h4>Nominal</h4>
+        <p><strong>SEM verbo</strong><br>"Que ótimo!"<br>"Pura bagunça!"<br>"Sempre muita diversão!"</p>
+      </div>
+      <div class="compare-card right">
+        <h4>Verbal</h4>
+        <p><strong>COM verbo</strong><br>"Adorei o filme."<br>"Assim está ótimo!"<br>"Raramente veem o filme todo."</p>
+      </div>
+    </div>
+
+    <div class="dica-prova">
+      <h4>DICA DE PROVA</h4>
+      <p>A prova pode pedir para transformar uma frase nominal em verbal. Exemplo: "Boa noite!" → "Eu desejo uma boa noite a você." Basta adicionar um verbo!</p>
+    </div>
+  </div>
+  <div class="post-actions">
+    <button class="action-btn liked" onclick="this.classList.toggle('liked')"><span class="icon">♥</span> 324</button>
+    <button class="action-btn"><span class="icon">💬</span> Comentários</button>
+    <button class="action-btn"><span class="icon">📤</span> Salvar</button>
+  </div>
+  <div class="post-comments">
+    <div class="comment"><div class="comment-avatar">🧠</div><div class="comment-text"><b>@prof.dica</b> Lembre-se: frase ≠ oração! Frase precisa de sentido, oração precisa de verbo.</div></div>
+  </div>
+</div>
+
+<!-- ══════ POST 2: PERÍODO ══════ -->
+<div class="post section-anchor" id="periodo">
+  <div class="post-header">
+    <div class="post-avatar lilac">🔗</div>
+    <div class="post-user">
+      <div class="post-username">@periodo.master</div>
+      <div class="post-tag">Cap. 5 — Período Simples e Composto</div>
+    </div>
+    <span class="post-badge lilac">REGRA</span>
+  </div>
+  <div class="post-content">
+    <h3>Período Simples × Composto</h3>
+    <div class="regra-box lilac">
+      As frases verbais também são chamadas de <strong>períodos</strong>.<br>
+      O segredo? <span class="destaque">Contar os verbos!</span>
+    </div>
+
+    <div class="compare-grid">
+      <div class="compare-card left">
+        <h4>Simples</h4>
+        <p><strong>1 verbo = 1 oração</strong><br>"<span class="verbo">Adorei</span> o filme."<br><br>Só tem um verbo → período simples</p>
+      </div>
+      <div class="compare-card right">
+        <h4>Composto</h4>
+        <p><strong>2+ verbos = 2+ orações</strong><br>"<span class="verbo">Adorei</span> o filme e <span class="verbo">recomendei</span> a todos."<br><br>Dois verbos → período composto</p>
+      </div>
+    </div>
+
+    <div class="regra-box blue">
+      ⚠️ <strong>Cuidado com a locução verbal!</strong><br>
+      Quando dois verbos formam UMA ação só, é <strong>período simples</strong>.<br>
+      "Ela <strong>vai fazer</strong> pipoca." → <em>vai fazer</em> = fará → 1 verbo = período simples
+    </div>
+
+    <h3 style="margin-top:14px;">Pontuação final das frases</h3>
+    <table class="tabela-simples">
+      <tr><th>Sinal</th><th>Função</th><th>Exemplo</th></tr>
+      <tr><td><strong>.</strong> Ponto-final</td><td>Declara algo</td><td><em>Eu adoro esse programa.</em></td></tr>
+      <tr><td><strong>!</strong> Exclamação</td><td>Expressa sentimento / dá ordem</td><td><em>Que série horrível!</em></td></tr>
+      <tr><td><strong>?</strong> Interrogação</td><td>Pergunta</td><td><em>Quando vai ao ar?</em></td></tr>
+      <tr><td><strong>...</strong> Reticências</td><td>Ideia inacabada</td><td><em>Só quero uma boa série...</em></td></tr>
+    </table>
+
+    <div class="dica-prova">
+      <h4>DICA DE PROVA</h4>
+      <p>Não confunda frase com parágrafo! Um parágrafo pode ter VÁRIAS frases, cada uma terminando com um ponto.</p>
+    </div>
+  </div>
+  <div class="post-actions">
+    <button class="action-btn" onclick="this.classList.toggle('liked')"><span class="icon">♥</span> 287</button>
+    <button class="action-btn"><span class="icon">💬</span> Comentários</button>
+    <button class="action-btn"><span class="icon">📤</span> Salvar</button>
+  </div>
+  <div class="post-comments">
+    <div class="comment"><div class="comment-avatar">💡</div><div class="comment-text"><b>@macete.rapido</b> Pense: LOCUÇÃO VERBAL = dois verbos que são "amigos grudados" e fazem UMA ação só. Não conte como dois!</div></div>
+  </div>
+</div>
+
+<!-- ══════ POST 3: HÍFEN COM PRE- ══════ -->
+<div class="post section-anchor" id="hifen-pre">
+  <div class="post-header">
+    <div class="post-avatar blue">➖</div>
+    <div class="post-user">
+      <div class="post-username">@hifen.guru</div>
+      <div class="post-tag">Cap. 5 — Hífen com prefixo "pre-"</div>
+    </div>
+    <span class="post-badge blue">ORTOGRAFIA</span>
+  </div>
+  <div class="post-content">
+    <h3>Quando usar hífen com "pre-"?</h3>
+    <div class="regra-box blue">
+      Tudo depende da <span class="destaque">pronúncia</span> do prefixo:<br><br>
+      🔊 Se "pre-" é <strong>tônico</strong> (som forte, aberto: "PRÉ") → usa <strong>hífen + acento</strong><br>
+      🔇 Se "pre-" é <strong>átono</strong> (som fraco, fechado: "pre") → <strong>sem hífen, sem acento</strong>
+    </div>
+
+    <div class="compare-grid">
+      <div class="compare-card left">
+        <h4>PRÉ- (tônico)</h4>
+        <p>Com hífen e acento<br><strong>Pré-escola</strong><br><strong>Pré-moldado</strong><br><strong>Pré-datado</strong><br><strong>Pré-natal</strong></p>
+      </div>
+      <div class="compare-card right">
+        <h4>Pre (átono)</h4>
+        <p>Sem hífen, sem acento<br><strong>Pressupor</strong><br><strong>Predizer</strong><br><strong>Prejulgar</strong><br><strong>Prever</strong></p>
+      </div>
+    </div>
+
+    <div class="dica-prova">
+      <h4>DICA DE PROVA</h4>
+      <p>Fale a palavra em voz alta! Se o "pré" tem som forte e independente, leva hífen e acento. Se o "pre" é grudado e fraco, vai tudo junto sem nada.</p>
+    </div>
+
+    <div class="pegadinha">
+      <h4>PEGADINHA CLÁSSICA</h4>
+      <p>"Pré-escola" tem hífen (som forte), mas "prever" NÃO tem (som fraco). Na prova adoram misturar!</p>
+    </div>
+  </div>
+  <div class="post-actions">
+    <button class="action-btn" onclick="this.classList.toggle('liked')"><span class="icon">♥</span> 198</button>
+    <button class="action-btn"><span class="icon">💬</span> Comentários</button>
+    <button class="action-btn"><span class="icon">📤</span> Salvar</button>
+  </div>
+</div>
+
+<!-- ══════ POST 4: MAL × MAU ══════ -->
+<div class="post section-anchor" id="mal-mau">
+  <div class="post-header">
+    <div class="post-avatar mint">🔄</div>
+    <div class="post-user">
+      <div class="post-username">@mal.ou.mau</div>
+      <div class="post-tag">Cap. 6 — Uso de "mal" e "mau"</div>
+    </div>
+    <span class="post-badge mint">ORTOGRAFIA</span>
+  </div>
+  <div class="post-content">
+    <h3>MAL ou MAU? Nunca mais erre!</h3>
+    <div class="regra-box mint">
+      O macete é simples: troque pela palavra <span class="destaque">contrária</span>!<br><br>
+      <strong>MAL</strong> → contrário de <strong>BEM</strong> (advérbio ou substantivo)<br>
+      <strong>MAU</strong> → contrário de <strong>BOM</strong> (adjetivo)
+    </div>
+
+    <div class="compare-grid">
+      <div class="compare-card mint-c">
+        <h4>MAL ↔ BEM</h4>
+        <p>Advérbio ou substantivo<br><br>"Ela passou <strong>mal</strong>."<br>(= passou <em>bem</em>? Faz sentido trocar → MAL ✔️)</p>
+      </div>
+      <div class="compare-card amber-c">
+        <h4>MAU ↔ BOM</h4>
+        <p>Adjetivo (qualidade)<br><br>"Ele é um <strong>mau</strong> aluno."<br>(= é um <em>bom</em> aluno? Faz sentido trocar → MAU ✔️)</p>
+      </div>
+    </div>
+
+    <div class="exemplo">
+      <div class="frase">"Que <strong>mal</strong> eu lhe fiz?" → Que <em>bem</em> eu lhe fiz? → MAL ✔️</div>
+      <div class="analise">Aqui "mal" é substantivo (o mal = a coisa ruim que fiz)</div>
+    </div>
+    <div class="exemplo">
+      <div class="frase">"Esse é um <strong>mau</strong> exemplo." → Esse é um <em>bom</em> exemplo? → MAU ✔️</div>
+      <div class="analise">"mau" é adjetivo, qualifica o substantivo "exemplo"</div>
+    </div>
+
+    <div class="pegadinha">
+      <h4>PEGADINHA CLÁSSICA</h4>
+      <p>"Mal-humorado" se escreve com L (= contrário de bem-humorado). Já "mau humor" se escreve com U (= contrário de bom humor). A prova AMA essa!</p>
+    </div>
+
+    <div class="dica-prova">
+      <h4>DICA DE PROVA</h4>
+      <p>Na dúvida, substitua mentalmente: se cabe "BEM" → escreva MAL (com L). Se cabe "BOM" → escreva MAU (com U).</p>
+    </div>
+  </div>
+  <div class="post-actions">
+    <button class="action-btn liked" onclick="this.classList.toggle('liked')"><span class="icon">♥</span> 412</button>
+    <button class="action-btn"><span class="icon">💬</span> Comentários</button>
+    <button class="action-btn"><span class="icon">📤</span> Salvar</button>
+  </div>
+  <div class="post-comments">
+    <div class="comment"><div class="comment-avatar">🎯</div><div class="comment-text"><b>@vestibular.tips</b> O ditado "Mais vale um MAU acordo que uma boa sentença" — é MAU porque é o contrário de BOM acordo!</div></div>
+  </div>
+</div>
+
+<!-- ══════ POST 5: SUJEITO E PREDICADO ══════ -->
+<div class="post section-anchor" id="sujeito-predicado">
+  <div class="post-header">
+    <div class="post-avatar amber">🎯</div>
+    <div class="post-user">
+      <div class="post-username">@sujeito.predicado</div>
+      <div class="post-tag">Cap. 6 — Termos essenciais da oração</div>
+    </div>
+    <span class="post-badge amber">SINTAXE</span>
+  </div>
+  <div class="post-content">
+    <h3>Sujeito e Predicado — os protagonistas!</h3>
+    <div class="regra-box amber">
+      Em toda <strong>oração</strong> (frase com verbo), existem dois termos essenciais:<br><br>
+      🎯 <strong>SUJEITO</strong> = de quem ou do que se fala<br>
+      💬 <strong>PREDICADO</strong> = o que se fala sobre o sujeito<br><br>
+      <em>O verbo SEMPRE pertence ao predicado!</em>
+    </div>
+
+    <div class="regra-box pink">
+      <strong>Como achar o sujeito?</strong> Pergunte ao verbo: <span class="destaque">QUEM?</span> ou <span class="destaque">O QUÊ?</span><br><br>
+      "O filme <strong>agradou</strong> a todos."<br>
+      → O que agradou? → <span class="suj">O filme</span> = SUJEITO<br>
+      → O resto = <span class="pred">agradou a todos</span> = PREDICADO
+    </div>
+
+    <div class="exemplo">
+      <div class="frase"><span class="suj">O filme</span> <span class="pred">agradou a todos.</span></div>
+      <div class="analise"><span class="suj">■ Sujeito</span> · <span class="pred">■ Predicado</span></div>
+    </div>
+    <div class="exemplo">
+      <div class="frase"><span class="suj">Eu</span> <span class="pred">me lembro dos detalhes daquele cinema.</span></div>
+      <div class="analise">Quem se lembra? → Eu = sujeito</div>
+    </div>
+    <div class="exemplo">
+      <div class="frase"><span class="pred">Saiu no meio do filme</span> <span class="suj">o aluno aborrecido.</span></div>
+      <div class="analise">⚠️ Ordem invertida! Quem saiu? → o aluno aborrecido = sujeito (no final!)</div>
+    </div>
+
+    <div class="regra-box lilac">
+      <strong>O sujeito pode aparecer em 3 posições:</strong><br>
+      📍 <strong>Início:</strong> "<span class="suj">O cinema</span> era apoteótico."<br>
+      📍 <strong>Meio:</strong> "Infelizmente, <span class="suj">o cinema</span> fechou em 1994."<br>
+      📍 <strong>Final:</strong> "Saiu no meio do filme <span class="suj">o aluno aborrecido</span>."<br><br>
+      <em>Em língua portuguesa, a ordem dos fatores altera o destaque!</em>
+    </div>
+
+    <div class="dica-prova">
+      <h4>DICA DE PROVA</h4>
+      <p>O sujeito NÃO precisa estar no começo da frase! Quando a prova coloca o sujeito no final (ordem invertida), muita gente erra. Sempre pergunte "QUEM?" ao verbo.</p>
+    </div>
+
+    <div class="pegadinha">
+      <h4>PEGADINHA CLÁSSICA</h4>
+      <p>"Saiu no meio do filme o aluno aborrecido." → O sujeito é "o aluno aborrecido" (está no final!). Se você ler rápido, pode confundir "o filme" com o sujeito.</p>
+    </div>
+  </div>
+  <div class="post-actions">
+    <button class="action-btn liked" onclick="this.classList.toggle('liked')"><span class="icon">♥</span> 531</button>
+    <button class="action-btn"><span class="icon">💬</span> Comentários</button>
+    <button class="action-btn"><span class="icon">📤</span> Salvar</button>
+  </div>
+  <div class="post-comments">
+    <div class="comment"><div class="comment-avatar">🧩</div><div class="comment-text"><b>@analogia.facil</b> Pense numa história do Instagram: o SUJEITO é quem posta o story (a pessoa). O PREDICADO é o que o story mostra (a ação/informação). O verbo é o filtro que conecta tudo!</div></div>
+  </div>
+</div>
+
+<!-- ══════ POST 6: DICAS DE PROVA ══════ -->
+<div class="post section-anchor" id="dicas">
+  <div class="post-header">
+    <div class="post-avatar pink">💡</div>
+    <div class="post-user">
+      <div class="post-username">@dicas.de.prova</div>
+      <div class="post-tag">Resumão de sobrevivência</div>
+    </div>
+    <span class="post-badge coral">ESSENCIAL</span>
+  </div>
+  <div class="post-content">
+    <h3>Checklist pré-prova 🎯</h3>
+
+    <div class="dica-prova">
+      <h4>1. FRASE × ORAÇÃO</h4>
+      <p>Frase = sentido completo (pode ou não ter verbo). Oração = OBRIGATORIAMENTE tem verbo. Toda oração é frase, mas nem toda frase é oração!</p>
+    </div>
+
+    <div class="dica-prova">
+      <h4>2. CONTAR VERBOS</h4>
+      <p>Período simples = 1 verbo (ou 1 locução verbal). Período composto = 2+ verbos independentes. Locução verbal (vai fazer, está chorando) conta como 1!</p>
+    </div>
+
+    <div class="dica-prova">
+      <h4>3. PRÉ- vs. PRE-</h4>
+      <p>Fale em voz alta: som FORTE → pré + hífen + acento. Som FRACO → pre junto, sem nada.</p>
+    </div>
+
+    <div class="dica-prova">
+      <h4>4. MAL × MAU</h4>
+      <p>Troque por BEM ou BOM. Se encaixa BEM → MAL (L). Se encaixa BOM → MAU (U).</p>
+    </div>
+
+    <div class="dica-prova">
+      <h4>5. SUJEITO ESCONDIDO</h4>
+      <p>Pergunte QUEM ou O QUÊ ao verbo. E cuidado com a ordem invertida — o sujeito pode estar no meio ou no fim da frase!</p>
+    </div>
+  </div>
+  <div class="post-actions">
+    <button class="action-btn liked" onclick="this.classList.toggle('liked')"><span class="icon">♥</span> 678</button>
+    <button class="action-btn"><span class="icon">💬</span> Comentários</button>
+    <button class="action-btn"><span class="icon">📤</span> Salvar</button>
+  </div>
+</div>
+
+<!-- ══════ POST 7: PEGADINHAS ══════ -->
+<div class="post section-anchor" id="pegadinhas">
+  <div class="post-header">
+    <div class="post-avatar pink">⚠️</div>
+    <div class="post-user">
+      <div class="post-username">@pegadinhas.top</div>
+      <div class="post-tag">As armadilhas que mais caem na prova</div>
+    </div>
+    <span class="post-badge coral">ATENÇÃO</span>
+  </div>
+  <div class="post-content">
+    <h3>Top pegadinhas da prova ⚠️</h3>
+
+    <div class="pegadinha">
+      <h4>1. "Demais!" é frase?</h4>
+      <p>SIM! É frase nominal. Mesmo com uma palavra só, tem sentido completo no contexto. Mas NÃO é oração (não tem verbo).</p>
+    </div>
+
+    <div class="pegadinha">
+      <h4>2. "Eu preciso consertar minha tevê" — simples ou composto?</h4>
+      <p>"Preciso consertar" são dois verbos independentes (não é locução). Período COMPOSTO! Diferente de "vai fazer" (locução = simples).</p>
+    </div>
+
+    <div class="pegadinha">
+      <h4>3. "Mal-humorado" ou "mau-humorado"?</h4>
+      <p>MAL-humorado (= contrário de BEM-humorado). Mas "mau humor" (= contrário de BOM humor). A diferença: com hífen e junto com "humorado" → MAL. Separado com "humor" → MAU.</p>
+    </div>
+
+    <div class="pegadinha">
+      <h4>4. Sujeito no final da frase</h4>
+      <p>"Chegaram todos os alunos." — Quem chegou? OS ALUNOS! O sujeito está no final. Não se confunda pela posição do verbo no começo.</p>
+    </div>
+
+    <div class="pegadinha">
+      <h4>5. "Pré-escola" mas "prever"</h4>
+      <p>Ambos começam com "pre", mas um tem hífen e outro não. Tudo depende do som: PRÉ (forte) × pre (fraco).</p>
+    </div>
+  </div>
+  <div class="post-actions">
+    <button class="action-btn" onclick="this.classList.toggle('liked')"><span class="icon">♥</span> 445</button>
+    <button class="action-btn"><span class="icon">💬</span> Comentários</button>
+    <button class="action-btn"><span class="icon">📤</span> Salvar</button>
+  </div>
+</div>
+
+<!-- ══════ POST 8: GLOSSÁRIO ══════ -->
+<div class="post section-anchor" id="glossario">
+  <div class="post-header">
+    <div class="post-avatar lilac">📖</div>
+    <div class="post-user">
+      <div class="post-username">@glossario.rapido</div>
+      <div class="post-tag">Termos importantes para decorar</div>
+    </div>
+    <span class="post-badge lilac">GLOSSÁRIO</span>
+  </div>
+  <div class="post-content">
+    <h3>Glossário rápido 📖</h3>
+
+    <div class="glossario-item">
+      <span class="glossario-termo">Frase</span>
+      <span class="glossario-def">Enunciado com sentido completo. Pode ou não ter verbo.</span>
+    </div>
+    <div class="glossario-item">
+      <span class="glossario-termo">Frase Nominal</span>
+      <span class="glossario-def">Frase SEM verbo. Ex: "Que ótimo!"</span>
+    </div>
+    <div class="glossario-item">
+      <span class="glossario-termo">Frase Verbal</span>
+      <span class="glossario-def">Frase COM verbo. Também chamada de período.</span>
+    </div>
+    <div class="glossario-item">
+      <span class="glossario-termo">Período Simples</span>
+      <span class="glossario-def">Frase verbal com apenas 1 verbo (ou 1 locução verbal) = 1 oração.</span>
+    </div>
+    <div class="glossario-item">
+      <span class="glossario-termo">Período Composto</span>
+      <span class="glossario-def">Frase verbal com 2 ou mais verbos = 2 ou mais orações.</span>
+    </div>
+    <div class="glossario-item">
+      <span class="glossario-termo">Locução Verbal</span>
+      <span class="glossario-def">Dois verbos que juntos fazem UMA ação só. Ex: "vai fazer" = fará.</span>
+    </div>
+    <div class="glossario-item">
+      <span class="glossario-termo">Oração</span>
+      <span class="glossario-def">Enunciado construído em torno de um verbo ou locução verbal. Toda oração tem verbo!</span>
+    </div>
+    <div class="glossario-item">
+      <span class="glossario-termo">Sintaxe</span>
+      <span class="glossario-def">Área da Gramática que estuda a organização e combinação das palavras nas frases.</span>
+    </div>
+    <div class="glossario-item">
+      <span class="glossario-termo">Sujeito</span>
+      <span class="glossario-def">Termo sobre o qual se fala na oração. Responde a "Quem?" ou "O quê?".</span>
+    </div>
+    <div class="glossario-item">
+      <span class="glossario-termo">Predicado</span>
+      <span class="glossario-def">Tudo o que se declara sobre o sujeito. Sempre contém o verbo.</span>
+    </div>
+    <div class="glossario-item">
+      <span class="glossario-termo">Ordem Direta</span>
+      <span class="glossario-def">Sujeito antes do predicado. Ex: "O filme agradou a todos."</span>
+    </div>
+    <div class="glossario-item">
+      <span class="glossario-termo">Ordem Inversa</span>
+      <span class="glossario-def">Predicado antes do sujeito. Ex: "Saiu do cinema o aluno."</span>
+    </div>
+    <div class="glossario-item">
+      <span class="glossario-termo">Prefixo tônico</span>
+      <span class="glossario-def">Prefixo com som forte e independente. "PRÉ" → com hífen e acento.</span>
+    </div>
+    <div class="glossario-item">
+      <span class="glossario-termo">Prefixo átono</span>
+      <span class="glossario-def">Prefixo com som fraco, grudado. "pre" → sem hífen, sem acento.</span>
+    </div>
+    <div class="glossario-item">
+      <span class="glossario-termo">Aberração</span>
+      <span class="glossario-def">Algo fora do que é considerado padrão. (Vocabulário do texto "Tinta no cabelo")</span>
+    </div>
+    <div class="glossario-item">
+      <span class="glossario-termo">Veementemente</span>
+      <span class="glossario-def">De forma enérgica, com muita força. (Vocabulário do texto "Tinta no cabelo")</span>
+    </div>
+  </div>
+  <div class="post-actions">
+    <button class="action-btn" onclick="this.classList.toggle('liked')"><span class="icon">♥</span> 203</button>
+    <button class="action-btn"><span class="icon">💬</span> Comentários</button>
+    <button class="action-btn"><span class="icon">📤</span> Salvar</button>
+  </div>
+</div>
+
+<!-- ══════ RODAPÉ ══════ -->
+<div style="text-align:center; padding: 30px 16px 20px; color: var(--text-muted); font-size: 13px; font-style: italic;">
+  GramáticaGram · Português Caps. 5 & 6 · Kit de Estudos 7º ano 💜
+</div>
+
+</div><!-- /feed -->
+
+<!-- ════════════ NAV INFERIOR ════════════ -->
+<nav class="nav-bottom">
+  <a href="#frase-periodo" class="nav-item active"><span class="nav-icon">📝</span>Frase</a>
+  <a href="#hifen-pre" class="nav-item"><span class="nav-icon">➖</span>Hífen</a>
+  <a href="#mal-mau" class="nav-item"><span class="nav-icon">🔄</span>Mal/Mau</a>
+  <a href="#sujeito-predicado" class="nav-item"><span class="nav-icon">🎯</span>Sujeito</a>
+  <a href="#dicas" class="nav-item"><span class="nav-icon">💡</span>Dicas</a>
+  <a href="#glossario" class="nav-item"><span class="nav-icon">📖</span>Glossário</a>
+</nav>
+
+<script>
+// Smooth scroll para links
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth' });
+    // Update active nav
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    if (a.classList.contains('nav-item')) a.classList.add('active');
+  });
+});
+
+// Highlight nav on scroll
+const sections = document.querySelectorAll('.section-anchor');
+const navItems = document.querySelectorAll('.nav-item');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 120) current = s.id;
+  });
+  navItems.forEach(n => {
+    n.classList.remove('active');
+    if (n.getAttribute('href') === '#' + current) n.classList.add('active');
+  });
+});
+</script>
+
+</body>
+</html>
